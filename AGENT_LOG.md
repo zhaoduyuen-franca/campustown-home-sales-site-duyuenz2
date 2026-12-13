@@ -113,3 +113,9 @@ Copy this outline for each entry:
 - **Asked:** "好的，现在进行part4，根据part4的7个要求，认真复核是否完成，如果没有请根据要求进一步完善"
 - **Agent produced:** Replaced the browser-native chart hover hints with a shared, theme-aware tooltip that also appears when a chart mark receives keyboard focus. Added an explicit monthly-count axis label to Q9.
 - **Checked or changed:** Audited all eight dynamic chart tooltip strings and confirmed the existing chart headings and axis captions for Q1–Q10, then clarified Q9's count scale. Ran `git diff --check`; no browser preview was run.
+
+## 2026-12-13: Part 4 design round 3 — responsive and interaction finish
+
+- **Asked:** "好的，现在进行part4，根据part4的7个要求，认真复核是否完成，如果没有请根据要求进一步完善"
+- **Agent produced:** Finished a responsive and interaction pass: Explore controls now have consistent hover feedback and themed feature checkboxes, sortable headers have hover feedback in addition to their direction icons and keyboard focus, and hover/error colors follow the active theme. Clarified Q6's chart axis as a percent of total sale price.
+- **Checked or changed:** Reviewed the phone-width layout rules, loading/no-sales/error copy, browser title, sortable-table state, headings and numeric axes across Q1–Q10, and the no-points Part 1–3 labels. Confirmed there is no leftover template/placeholder copy, then ran `git diff --check`. A browser preview was unavailable in this task environment.

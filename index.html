@@ -31,6 +31,9 @@
       --marker-outline: #9c9d95;
       --control-border: #a9aaa3;
       --focus-ring: #81b5d7;
+      --hover-surface: #f8f8f4;
+      --hover-ink: #173c5a;
+      --error: #9e3326;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
@@ -52,6 +55,9 @@
       --marker-outline: #aebabc;
       --control-border: #657379;
       --focus-ring: #81b5d7;
+      --hover-surface: #2d383d;
+      --hover-ink: #d7ecfa;
+      --error: #ff9589;
     }
     * { box-sizing: border-box; }
     body {
@@ -312,7 +318,7 @@
     .q10-state { padding: 18px 20px; border-radius: 8px; background: var(--paper); color: var(--muted); }
     .part-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 10px; }
     .part-nav a { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--link); background: var(--panel); font-size: .82rem; font-weight: 700; text-decoration: none; }
-    .part-nav a:hover { border-color: #9aa8ad; background: #f8f8f4; }
+    .part-nav a:hover { border-color: var(--control-border); background: var(--hover-surface); }
     .part-nav a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
     .part-heading { margin: 40px 0 18px; padding: 23px 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(100deg, var(--panel), transparent); }
     .part-heading .eyebrow { margin-bottom: 6px; }
@@ -329,7 +335,9 @@
     .explore-control { display: grid; gap: 6px; min-width: 0; }
     .explore-control label { font-size: .78rem; font-weight: 750; }
     .explore-control select, .explore-control input { width: 100%; min-width: 0; padding: 10px 11px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-size: .88rem; }
+    .explore-control select:hover, .explore-control input:hover { border-color: var(--ink); }
     .explore-control select:focus-visible, .explore-control input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    .explore-features input { accent-color: var(--accent); }
     .explore-price-controls { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .explore-range, .explore-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0; padding: 16px; border: 1px solid var(--line); border-radius: 9px; }
     .explore-range { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -354,6 +362,7 @@
     .explore-table th { text-align: left; }
     .explore-table tbody tr:hover { background: var(--paper); }
     .sort-button { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 750; text-align: left; cursor: pointer; }
+    .sort-button:hover { color: var(--accent-strong); }
     .sort-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
     .sort-icon { width: 13px; height: 13px; color: var(--muted); }
     .explore-table th[aria-sort="ascending"] .sort-icon, .explore-table th[aria-sort="descending"] .sort-icon { color: var(--accent); }
@@ -361,11 +370,11 @@
     .leaflet-marker-icon.explore-marker.is-selected { background: var(--accent); transform: scale(1.22); }
     :root[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.9); }
     :root[data-theme="dark"] .explore-table td { border-color: var(--line); }
-    :root[data-theme="dark"] .part-nav a:hover, :root[data-theme="dark"] summary:hover { background: var(--panel); color: #d7ecfa; }
+    :root[data-theme="dark"] .part-nav a:hover, :root[data-theme="dark"] summary:hover { background: var(--hover-surface); color: var(--hover-ink); }
     :root[data-theme="dark"] .legend-dot, :root[data-theme="dark"] .pair-marker { border-color: var(--muted); }
     :root[data-theme="dark"] .q3-chart-svg .gridline { stroke: var(--line); }
     :root[data-theme="dark"] td { border-color: var(--line); }
-    :root[data-theme="dark"] .error { color: #ff9589; }
+    .error { color: var(--error); }
     .explore-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0 26px; }
     .explore-kpi { padding: 17px 19px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
     .explore-kpi span { display: block; color: var(--muted); font-size: .78rem; }
@@ -381,7 +390,7 @@
     .explore-status { min-height: 1.5em; margin: 10px 0; color: var(--muted); font-size: .82rem; }
     details { margin-top: 20px; border-top: 1px solid var(--line); }
     summary { width: fit-content; padding: 14px 0 2px; color: var(--link); cursor: pointer; font-size: .84rem; font-weight: 700; }
-    summary:hover { color: #173c5a; }
+    summary:hover { color: var(--hover-ink); }
     summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: 3px; }
     .table-wrap { margin-top: 14px; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -391,7 +400,6 @@
     tbody tr:last-child td { border-bottom: 0; }
     .winner-row td:last-child { color: var(--accent-strong); font-weight: 800; }
     .loading, .error { padding: 24px 0; color: var(--muted); }
-    .error { color: #9e3326; }
     footer { margin-top: 26px; color: var(--muted); font-size: .8rem; }
     footer p { margin: 8px 0; }
     @media (max-width: 760px) {
@@ -711,7 +719,7 @@
         <h3 class="chart-title">Annual property tax as a share of sale price</h3>
         <p class="chart-subtitle">Ratio of campus-area tax totals to sale-price totals · eligible sales only</p>
         <div id="q6-chart" aria-label="Ranked horizontal bar chart of annual property tax burden by campus area"></div>
-        <p class="axis-title">Total annual property tax ÷ total sale price</p>
+        <p class="axis-title">Annual property tax (% of total sale price)</p>
 
         <details>
           <summary>View tax and sale-price totals for every campus area</summary>
