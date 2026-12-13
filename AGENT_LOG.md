@@ -65,3 +65,9 @@ Copy this outline for each entry:
 - **Asked:** "确认"
 - **Agent produced:** Added an English Q9 section with city and year selectors, a January–December bar chart, an answer identifying the month or months with the most sales, and a monthly count table.
 - **Checked or changed:** Recomputed the default Gainesville, FL, 2025 counts from every row with a valid sale_date, with no price filter. There are 1,918 sales; June is highest at 223. Ran `git diff --check`; browser preview was unavailable, so the section was not visually checked. Kept work on `part2-q1`, away from `main`.
+
+## 2026-12-13: Build Q10 campus distance explorer
+
+- **Asked:** "确认 Q10"
+- **Agent produced:** Added an English Q10 section with campus-area selection, maximum budget, and minimum-bedroom controls. The answer, matching-sale count, and one-mile distance histogram update when a control changes; the median distance band is highlighted.
+- **Checked or changed:** Recomputed the default University of Florida selection at a $400,000 budget and at least 3 bedrooms using the inclusive $10,000–$5,000,000 price scope. It includes 2,949 sales with a median campus distance of 3.8 miles. Ran `git diff --check`; browser preview was unavailable, so the section was not visually checked. Kept work on `part2-q1`, away from `main`.

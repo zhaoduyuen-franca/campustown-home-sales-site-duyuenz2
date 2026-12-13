@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A data-led report on college-town home sales, comparing median prices, city rankings, campus-area changes, days on market, and monthly sale counts.">
-  <title>College-town home sales | Q1–Q9</title>
+  <title>College-town home sales | Q1–Q10</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -243,6 +243,33 @@
     .q9-value { font-variant-numeric: tabular-nums; }
     .q9-axis { margin-left: 152px; }
     .q9-table td:last-child, .q9-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .q10-section { margin-top: 34px; }
+    .q10-control { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; margin: 20px 0 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+    .q10-control label { font-size: .84rem; font-weight: 700; }
+    .q10-control select, .q10-control input { min-width: 125px; padding: 9px 11px; border: 1px solid #a9aaa3; border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
+    .q10-control select { min-width: 235px; }
+    .q10-control select:hover, .q10-control input:hover { border-color: var(--ink); }
+    .q10-control select:focus-visible, .q10-control input:focus-visible { outline: 3px solid #81b5d7; outline-offset: 2px; }
+    .q10-help { color: var(--muted); font-size: .78rem; }
+    .q10-answer { margin: 0 0 24px; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+    .q10-answer p { margin: 0; }
+    .q10-answer p + p { margin-top: 8px; }
+    .q10-head, .q10-row { display: grid; grid-template-columns: minmax(120px, 170px) minmax(0, 1fr) minmax(55px, 70px); gap: 12px; align-items: center; }
+    .q10-head { margin-bottom: 10px; color: var(--muted); font-size: .74rem; font-weight: 700; }
+    .q10-head span:last-child, .q10-value { text-align: right; }
+    .q10-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .q10-row { font-size: .77rem; }
+    .q10-bin { font-variant-numeric: tabular-nums; }
+    .q10-track { display: block; height: 17px; overflow: hidden; border-radius: 4px; background-color: var(--track); background-image: linear-gradient(to right, transparent calc(25% - 1px), var(--line) calc(25% - 1px), var(--line) 25%, transparent 25%, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) 50%, transparent 50%, transparent calc(75% - 1px), var(--line) calc(75% - 1px), var(--line) 75%, transparent 75%); }
+    .q10-bar { display: block; height: 100%; width: var(--bar-width); min-width: 2px; border-radius: inherit; background: var(--bar); }
+    .q10-row.is-median .q10-bar { background: var(--accent); }
+    .q10-row.is-median .q10-bin, .q10-row.is-median .q10-value { color: #a64320; font-weight: 800; }
+    .q10-track.no-sales .q10-bar { display: none; }
+    .q10-value { font-variant-numeric: tabular-nums; }
+    .q10-axis { display: grid; grid-template-columns: minmax(120px, 170px) minmax(0, 1fr) minmax(55px, 70px); gap: 12px; margin-top: 5px; }
+    .q10-axis .axis { grid-column: 2; }
+    .q10-table td:last-child, .q10-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .q10-state { padding: 18px 20px; border-radius: 8px; background: var(--paper); color: var(--muted); }
     details { margin-top: 20px; border-top: 1px solid var(--line); }
     summary { width: fit-content; padding: 14px 0 2px; color: #285b86; cursor: pointer; font-size: .84rem; font-weight: 700; }
     summary:hover { color: #173c5a; }
@@ -337,6 +364,8 @@
       .q8-axis .axis { grid-column: 1; }
       .q9-head, .q9-row { grid-template-columns: minmax(72px, 90px) minmax(0, 1fr) minmax(38px, 48px); gap: 8px; }
       .q9-axis { margin-left: 98px; }
+      .q10-head, .q10-row { grid-template-columns: minmax(85px, 110px) minmax(0, 1fr) minmax(42px, 52px); gap: 7px; }
+      .q10-axis { grid-template-columns: minmax(85px, 110px) minmax(0, 1fr) minmax(42px, 52px); gap: 7px; }
       th, td { padding: 9px 7px; }
     }
   </style>
@@ -350,7 +379,7 @@
 
     <div class="hero">
       <div>
-        <p class="eyebrow">The analysis · Questions 1 to 9 of 10</p>
+        <p class="eyebrow">The analysis · Questions 1 to 10</p>
         <h1>Where college-town home prices lead</h1>
         <p class="intro">Median sale prices offer a straightforward way to compare 18 communities around 11 university campuses.</p>
       </div>
@@ -650,9 +679,46 @@
       </div>
     </section>
 
+    <section class="q10-section" aria-labelledby="q10-title">
+      <div class="question-label"><span>Q10</span> Campus distance by budget and bedrooms</div>
+      <h2 id="q10-title">How far from campus are homes within your criteria?</h2>
+      <p class="section-intro">Choose a campus area, maximum budget, and minimum bedroom count to find the median miles to campus. The inclusive $10,000–$5,000,000 sale-price scope applies; budget includes its endpoint.</p>
+      <div class="q10-control">
+        <label for="q10-campus">Campus area</label>
+        <select id="q10-campus" aria-label="Choose a campus area"></select>
+        <label for="q10-budget">Maximum budget</label>
+        <input id="q10-budget" type="number" min="0" step="any" value="400000" inputmode="decimal">
+        <label for="q10-beds">Minimum bedrooms</label>
+        <input id="q10-beds" type="number" min="0" step="1" value="3" inputmode="numeric">
+        <span class="q10-help">Budget is inclusive. Enter an exact minimum bedroom count or a higher value.</span>
+      </div>
+      <div id="q10-loading" class="loading" role="status">Loading sale data…</div>
+      <p id="q10-state" class="q10-state" role="status" hidden></p>
+      <div id="q10-content" hidden>
+        <div class="q10-answer">
+          <p class="answer-label">Answer</p>
+          <p id="q10-answer"></p>
+          <p id="q10-explanation"></p>
+        </div>
+        <h3 class="chart-title">Distance distribution for matching sales</h3>
+        <p class="chart-subtitle" id="q10-chart-subtitle"></p>
+        <div id="q10-chart" aria-label="Histogram of matching home sale distances to campus with the median distance band highlighted"></div>
+        <p class="axis-title">Miles to campus · one-mile bands</p>
+        <details>
+          <summary>View matching sale counts by distance band</summary>
+          <div class="table-wrap">
+            <table class="q10-table">
+              <thead><tr><th scope="col">Miles to campus</th><th scope="col">Sales</th></tr></thead>
+              <tbody id="q10-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <footer>
       <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Q5 and Q8 use contract_date minus list_date and rows with both dates. Q6 sums tax and sale price for rows with tax above $0 and below 10% of sale price, then divides the totals. Q7 uses the exact selected beds value. Q8 includes the selected price endpoints. Q9 groups every row with a sale_date by city, year, and month. Rows are not deduplicated by address.</p>
+      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Q5 and Q8 use contract_date minus list_date and rows with both dates. Q6 sums tax and sale price for rows with tax above $0 and below 10% of sale price, then divides the totals. Q7 uses the exact selected beds value. Q8 includes the selected price endpoints. Q9 groups every row with a sale_date by city, year, and month. Q10 uses the campus area, budget at or below the selected maximum, and beds at or above the selected minimum. Rows are not deduplicated by address.</p>
     </footer>
   </main>
 
@@ -1374,6 +1440,98 @@
       document.getElementById("q9-content").hidden = false;
     }
 
+    function renderQ10Chart(bins, medianMiles, totalSales) {
+      const chart = document.createElement("div");
+      const heading = document.createElement("div");
+      heading.className = "q10-head";
+      addText(heading, "span", "", "Distance band");
+      addText(heading, "span", "", "Matching sales");
+      addText(heading, "span", "", "Count");
+      chart.append(heading);
+
+      const list = document.createElement("ol");
+      list.className = "q10-list";
+      list.setAttribute("aria-label", `Distances to campus for ${totalSales.toLocaleString("en-US")} matching sales, grouped in one-mile bands`);
+      const peak = Math.max(...bins.map(bin => bin.count));
+      const maxAxis = Math.max(1, Math.ceil(peak / 4) * 4);
+      const medianBin = Math.floor(medianMiles);
+      bins.forEach(bin => {
+        const isMedian = medianBin === bin.start;
+        const row = document.createElement("li");
+        row.className = `q10-row${isMedian ? " is-median" : ""}`;
+        row.setAttribute("aria-label", `${bin.start} to less than ${bin.end} miles: ${bin.count.toLocaleString("en-US")} matching sales${isMedian ? "; contains the median distance" : ""}.`);
+        addText(row, "span", "q10-bin", `${bin.start} to <${bin.end} mi`);
+        const track = document.createElement("span");
+        track.className = `q10-track${bin.count ? "" : " no-sales"}`;
+        track.setAttribute("role", "img");
+        track.setAttribute("aria-label", `${bin.count.toLocaleString("en-US")} sales`);
+        track.title = `${bin.start} to less than ${bin.end} miles · ${bin.count.toLocaleString("en-US")} sales${isMedian ? " · contains the median" : ""}`;
+        const bar = document.createElement("span");
+        bar.className = "q10-bar";
+        if (bin.count) bar.style.setProperty("--bar-width", `${bin.count / maxAxis * 100}%`);
+        bar.setAttribute("aria-hidden", "true");
+        track.append(bar);
+        row.append(track);
+        addText(row, "span", "q10-value", bin.count.toLocaleString("en-US"));
+        list.append(row);
+      });
+      chart.append(list);
+      const axisWrap = document.createElement("div");
+      axisWrap.className = "q10-axis";
+      const axis = document.createElement("div");
+      axis.className = "axis";
+      for (let tick = 0; tick <= 4; tick++) addText(axis, "span", "", Math.round(maxAxis * tick / 4).toLocaleString("en-US"));
+      axisWrap.append(axis);
+      chart.append(axisWrap);
+      document.getElementById("q10-chart").replaceChildren(chart);
+    }
+
+    function renderQ10Table(bins, medianMiles) {
+      const body = document.getElementById("q10-table");
+      const medianBin = Math.floor(medianMiles);
+      bins.forEach(bin => {
+        const row = document.createElement("tr");
+        if (bin.start === medianBin) row.className = "winner-row";
+        [`${bin.start} to less than ${bin.end} miles`, bin.count.toLocaleString("en-US")]
+          .forEach(value => addText(row, "td", "", value));
+        body.append(row);
+      });
+    }
+
+    function updateQ10(campusSelect, budgetInput, bedsInput, campusHomes) {
+      const content = document.getElementById("q10-content");
+      const state = document.getElementById("q10-state");
+      const campus = campusSelect.value;
+      const rawBudget = budgetInput.value, rawBeds = bedsInput.value;
+      const budget = Number(rawBudget), minBeds = Number(rawBeds);
+      if (!campus || rawBudget === "" || rawBeds === "" || !Number.isFinite(budget) || !Number.isInteger(minBeds) || budget < 0 || minBeds < 0) {
+        content.hidden = true;
+        state.textContent = "Choose a campus, enter a nonnegative budget, and enter a whole-number minimum for bedrooms.";
+        state.hidden = false;
+        return;
+      }
+      const matching = (campusHomes.get(campus) || []).filter(home => Number.isFinite(home.beds) && home.beds >= minBeds && Number.isFinite(home.miles) && home.miles >= 0 && home.price <= budget);
+      if (!matching.length) {
+        content.hidden = true;
+        state.textContent = `No in-scope sales match ${campus}, a maximum budget of ${inputDollars(budget)}, and at least ${minBeds} bedrooms. Try a higher budget or fewer bedrooms.`;
+        state.hidden = false;
+        return;
+      }
+      state.hidden = true;
+      const distances = matching.map(home => home.miles);
+      const medianMiles = median([...distances]);
+      const maxDistance = Math.max(...distances);
+      const binCount = Math.floor(maxDistance) + 1;
+      const bins = Array.from({ length: binCount }, (_, start) => ({ start, end: start + 1, count: 0 }));
+      distances.forEach(distance => bins[Math.min(binCount - 1, Math.floor(distance))].count++);
+      document.getElementById("q10-answer").textContent = `For ${campus} homes priced at or below ${inputDollars(budget)} with at least ${minBeds} bedrooms, the median distance to campus is ${medianMiles.toFixed(1)} miles across ${matching.length.toLocaleString("en-US")} sales.`;
+      document.getElementById("q10-explanation").textContent = `The calculation uses the inclusive $10,000–$5,000,000 price scope, the inclusive budget ceiling, and homes with ${minBeds} or more bedrooms. The highlighted band contains the median distance.`;
+      document.getElementById("q10-chart-subtitle").textContent = `${campus} · maximum budget ${inputDollars(budget)} · at least ${minBeds} bedrooms · ${matching.length.toLocaleString("en-US")} sales`;
+      renderQ10Chart(bins, medianMiles, matching.length);
+      renderQ10Table(bins, medianMiles);
+      content.hidden = false;
+    }
+
     fetch("data/college_town_home_sales.csv")
       .then(response => { if (!response.ok) throw new Error("Sale data could not be loaded."); return response.text(); })
       .then(csv => {
@@ -1381,6 +1539,7 @@
         const allGrouped = new Map();
         const campusDays = new Map();
         const campusTax = new Map();
+        const campusHomes = new Map();
         const bedroomGrouped = new Map();
         const daysByCity = new Map();
         let qualifyingSales = 0;
@@ -1401,6 +1560,12 @@
               if (!byCity.has(key)) byCity.set(key, { city: sale.city, state: sale.state, prices: [] });
               byCity.get(key).prices.push(price);
             }
+            if (!campusHomes.has(sale.university)) campusHomes.set(sale.university, []);
+            campusHomes.get(sale.university).push({
+              price,
+              beds: sale.beds.trim() === "" ? NaN : bedrooms,
+              miles: sale.miles_to_campus.trim() === "" ? NaN : Number(sale.miles_to_campus)
+            });
             const annualTax = Number(sale.tax_annual_amount);
             if (annualTax > 0 && annualTax < price * 0.1) {
               if (!campusTax.has(sale.university)) campusTax.set(sale.university, { name: sale.university, taxTotal: 0, priceTotal: 0, sales: 0 });
@@ -1604,6 +1769,30 @@
           q9Loading.className = "error";
           q9Loading.textContent = "No sales with a valid sale date were found.";
         }
+
+        const q10Campus = document.getElementById("q10-campus");
+        [...campusHomes.keys()].sort((a, b) => a.localeCompare(b)).forEach(campus => {
+          const option = document.createElement("option");
+          option.value = campus;
+          option.textContent = campus;
+          q10Campus.append(option);
+        });
+        if (campusHomes.has("University of Florida")) q10Campus.value = "University of Florida";
+        const q10Budget = document.getElementById("q10-budget");
+        const q10Beds = document.getElementById("q10-beds");
+        q10Campus.addEventListener("change", () => updateQ10(q10Campus, q10Budget, q10Beds, campusHomes));
+        q10Budget.addEventListener("input", () => updateQ10(q10Campus, q10Budget, q10Beds, campusHomes));
+        q10Budget.addEventListener("change", () => updateQ10(q10Campus, q10Budget, q10Beds, campusHomes));
+        q10Beds.addEventListener("input", () => updateQ10(q10Campus, q10Budget, q10Beds, campusHomes));
+        q10Beds.addEventListener("change", () => updateQ10(q10Campus, q10Budget, q10Beds, campusHomes));
+        if (campusHomes.size) {
+          updateQ10(q10Campus, q10Budget, q10Beds, campusHomes);
+          document.getElementById("q10-loading").hidden = true;
+        } else {
+          const q10Loading = document.getElementById("q10-loading");
+          q10Loading.className = "error";
+          q10Loading.textContent = "No campus-area sales were found.";
+        }
       })
       .catch(() => {
         const state = document.getElementById("loading-state");
@@ -1633,6 +1822,9 @@
         const q9State = document.getElementById("q9-loading");
         q9State.className = "error";
         q9State.textContent = "Sale data could not be loaded.";
+        const q10State = document.getElementById("q10-loading");
+        q10State.className = "error";
+        q10State.textContent = "Sale data could not be loaded.";
       });
   </script>
 </body>
