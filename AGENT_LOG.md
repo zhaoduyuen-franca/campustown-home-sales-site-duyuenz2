@@ -53,3 +53,9 @@ Copy this outline for each entry:
 - **Asked:** "确认"
 - **Agent produced:** Added an English Q7 section with an exact bedroom-count input defaulting to 3. The answer, ranked chart, and table update together; all cities remain listed, including those with no sales for the selected count.
 - **Checked or changed:** Recomputed the default three-bedroom results from in-scope CSV rows. Champaign, IL has the lowest median at $215,000 across 1,106 sales; all 18 cities have results at this setting, totaling 17,028 sales. Ran `git diff --check`; browser preview was unavailable, so the change was not visually checked. Kept work on `part2-q1`, away from `main`.
+
+## 2026-12-13: Build Q8 price-range days-on-market comparison
+
+- **Asked:** "确认"
+- **Agent produced:** Added an English Q8 section with editable minimum and maximum price inputs defaulting to $200,000 and $600,000. The city-level answer, chart, and table recalculate when either amount changes; all cities are included, with no-sales cities labeled.
+- **Checked or changed:** Recomputed the default range using inclusive endpoints, the $10,000–$5,000,000 project scope, and rows with both listing and contract dates. The range has 18,816 qualifying sales across 18 cities; Champaign, IL has the shortest median at 6.0 days across 1,119 sales. Ran `git diff --check`; browser preview was unavailable, so the section was not visually checked. Kept work on `part2-q1`, away from `main`.
