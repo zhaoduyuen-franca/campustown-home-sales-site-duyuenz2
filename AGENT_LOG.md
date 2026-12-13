@@ -77,3 +77,9 @@ Copy this outline for each entry:
 - **Asked:** "需要检查一下，上面10个问题是part1，如果没有标part1需要更改为part1，我不知道你的p1是什么，但是现在已经完成了图一的part1，接下来完成part2，继续在原网站范围内，做好不同section的分布"
 - **Agent produced:** Added explicit Part 1 and Part 2 headings with in-page navigation, then placed the ten graded questions under Part 1 and the separate P1/P2 Insights under Part 2. P1 explains the data sheet's “Some prices are impossible” issue with an Athens before/after table; P2 describes the coding-agent workflow.
 - **Checked or changed:** The user caught that “P1” could be confused with “Part 1.” I clarified both Insight labels as “Part 2 · P1/P2,” and explicitly connected P1 to the data description sheet issue. Recomputed Athens counts, rounded means, medians, and gaps from the CSV: 2,814 rows and 32.8% before the price rule; 2,805 rows and 23.1% after. Confirmed five low and four high Athens prices are excluded, with a maximum of $81,510,000. Both Insights were previewed and confirmed before finalizing. The page is English-only. Ran `git diff --check`; no dataset files were edited.
+
+## 2026-12-13: Remove points from part headings
+
+- **Asked:** "可以，目前只需要修改一个问题，part1 Graded questions和part2 insights后不需要跟多少points，后续part也不需要，去掉point后，来看part3怎么完成"
+- **Agent produced:** Removed the point totals from the Part 1 and Part 2 headings. Future part headings will follow the same no-points format.
+- **Checked or changed:** Confirmed the page no longer has point totals in its Part 1 or Part 2 headings and ran `git diff --check`. Reviewed the Part 3 rubric against current page features to prepare a staged implementation proposal; no Part 3 features have been changed yet.
