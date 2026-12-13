@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A data-led report on college-town home sales, comparing median prices, mean-to-median gaps, city rankings, and annual campus-area changes.">
-  <title>College-town home sales | Q1–Q4</title>
+  <title>College-town home sales | Q1–Q5</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -127,6 +127,27 @@
     .q4-row.is-decrease .q4-bar { background: #63819a; }
     .q4-change { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .q4-table td:nth-child(n+2), .q4-table th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+    .q5-section { margin-top: 34px; }
+    .q5-answer { margin: 0 0 24px; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+    .q5-answer p { margin: 0; }
+    .q5-answer p + p { margin-top: 8px; }
+    .q5-answer strong { color: #a64320; }
+    .q5-head, .q5-row { display: grid; grid-template-columns: minmax(180px, 245px) minmax(100px, 1fr) minmax(60px, 75px) minmax(65px, 78px); gap: 12px; align-items: center; }
+    .q5-head { margin-bottom: 10px; color: var(--muted); font-size: .73rem; font-weight: 700; }
+    .q5-head span:nth-last-child(-n+2), .q5-value, .q5-sales { text-align: right; font-variant-numeric: tabular-nums; }
+    .q5-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .q5-row { font-size: .79rem; }
+    .q5-area { text-align: right; overflow-wrap: anywhere; }
+    .q5-track { display: block; height: 16px; overflow: hidden; border-radius: 4px; background-color: var(--track); background-image: linear-gradient(to right, transparent calc(33.333% - 1px), var(--line) calc(33.333% - 1px), var(--line) 33.333%, transparent 33.333%, transparent calc(66.666% - 1px), var(--line) calc(66.666% - 1px), var(--line) 66.666%, transparent 66.666%); }
+    .q5-bar { display: block; height: 100%; width: var(--bar-width); min-width: 2px; border-radius: inherit; background: var(--bar); }
+    .q5-row.is-slowest .q5-bar { background: var(--accent); }
+    .q5-row.is-fastest .q5-bar { background: #63819a; }
+    .q5-row.is-slowest .q5-area, .q5-row.is-slowest .q5-value { color: #a64320; font-weight: 800; }
+    .q5-row.is-fastest .q5-area, .q5-row.is-fastest .q5-value { color: #285b86; font-weight: 800; }
+    .q5-value, .q5-sales { white-space: nowrap; }
+    .q5-axis { display: grid; grid-template-columns: minmax(180px, 245px) minmax(100px, 1fr) minmax(60px, 75px) minmax(65px, 78px); gap: 12px; margin-top: 5px; }
+    .q5-axis .axis { grid-column: 2; }
+    .q5-table td:nth-child(n+2), .q5-table th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
     details { margin-top: 20px; border-top: 1px solid var(--line); }
     summary { width: fit-content; padding: 14px 0 2px; color: #285b86; cursor: pointer; font-size: .84rem; font-weight: 700; }
     summary:hover { color: #173c5a; }
@@ -174,6 +195,16 @@
       .q4-row { font-size: .68rem; }
       .q4-head { font-size: .62rem; }
       .q4-list { gap: 10px; }
+      .q5-head, .q5-row { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 9px; }
+      .q5-head { display: none; }
+      .q5-area { text-align: left; }
+      .q5-track { grid-column: 1; }
+      .q5-value { grid-column: 2; grid-row: 2; }
+      .q5-sales { grid-column: 2; grid-row: 1; font-size: .65rem; }
+      .q5-row { font-size: .72rem; }
+      .q5-list { gap: 10px; }
+      .q5-axis { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
+      .q5-axis .axis { grid-column: 1; }
       th, td { padding: 9px 7px; }
     }
   </style>
@@ -187,7 +218,7 @@
 
     <div class="hero">
       <div>
-        <p class="eyebrow">The analysis · Questions 1 to 4 of 10</p>
+        <p class="eyebrow">The analysis · Questions 1 to 5 of 10</p>
         <h1>Where college-town home prices lead</h1>
         <p class="intro">Median sale prices offer a straightforward way to compare 18 communities around 11 university campuses.</p>
       </div>
@@ -329,9 +360,38 @@
       </div>
     </section>
 
+    <section class="q5-section" aria-labelledby="q5-title">
+      <div class="question-label"><span>Q5</span> Days on market</div>
+      <h2 id="q5-title">Which campus areas take longest to go under contract?</h2>
+      <p class="section-intro">Days on market is contract_date minus list_date. Compare campus-area medians using sales with both dates recorded and a sale_price from $10,000 to $5,000,000, inclusive. A blank date is excluded, not treated as zero.</p>
+
+      <div id="q5-loading" class="loading" role="status">Loading sale data…</div>
+      <div id="q5-content" hidden>
+        <div class="q5-answer">
+          <p class="answer-label">Answer</p>
+          <p id="q5-answer"></p>
+          <p id="q5-explanation"></p>
+        </div>
+        <h3 class="chart-title">Median days on market by campus area</h3>
+        <p class="chart-subtitle">Days from listing to contract · slowest and fastest areas highlighted</p>
+        <div id="q5-chart" aria-label="Ranked horizontal bar chart of median days on market by campus area"></div>
+        <p class="axis-title">Median days on market (days)</p>
+
+        <details>
+          <summary>View every campus area’s median and sales count as a table</summary>
+          <div class="table-wrap">
+            <table class="q5-table">
+              <thead><tr><th scope="col">Campus area</th><th scope="col">Median days on market</th><th scope="col">Sales used</th></tr></thead>
+              <tbody id="q5-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <footer>
       <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Rows are not deduplicated by address.</p>
+      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Q5 uses contract_date minus list_date and rows with both dates. Rows are not deduplicated by address.</p>
     </footer>
   </main>
 
@@ -643,11 +703,76 @@
       });
     }
 
+    function days(value) { return `${value.toFixed(1)} days`; }
+
+    function renderQ5Chart(areas) {
+      const chart = document.createElement("div");
+      const heading = document.createElement("div");
+      heading.className = "q5-head";
+      addText(heading, "span", "", "Campus area");
+      addText(heading, "span", "", "Median days");
+      addText(heading, "span", "", "Median");
+      addText(heading, "span", "", "Sales");
+      chart.append(heading);
+
+      const list = document.createElement("ol");
+      list.className = "q5-list";
+      list.setAttribute("aria-label", "Campus areas ranked from the highest to lowest median days on market");
+      const slowestMedian = areas[0].median;
+      const fastestMedian = areas[areas.length - 1].median;
+      const maxAxis = Math.ceil(slowestMedian / 10) * 10;
+      areas.forEach(area => {
+        const row = document.createElement("li");
+        const slowest = area.median === slowestMedian;
+        const fastest = area.median === fastestMedian;
+        row.className = `q5-row${slowest ? " is-slowest" : ""}${fastest ? " is-fastest" : ""}`;
+        row.setAttribute("aria-label", `${area.name}: median ${days(area.median)} across ${area.sales.toLocaleString("en-US")} sales.`);
+        addText(row, "span", "q5-area", area.name);
+        const track = document.createElement("span");
+        track.className = "q5-track";
+        track.setAttribute("role", "img");
+        track.setAttribute("aria-label", `Median ${days(area.median)}`);
+        track.title = `${area.name} · ${days(area.median)} · ${area.sales.toLocaleString("en-US")} sales`;
+        const bar = document.createElement("span");
+        bar.className = "q5-bar";
+        bar.style.setProperty("--bar-width", `${area.median / maxAxis * 100}%`);
+        bar.setAttribute("aria-hidden", "true");
+        track.append(bar);
+        row.append(track);
+        addText(row, "span", "q5-value", area.median.toFixed(1));
+        addText(row, "span", "q5-sales", `${area.sales.toLocaleString("en-US")} sales`);
+        list.append(row);
+      });
+      chart.append(list);
+      const axisWrap = document.createElement("div");
+      axisWrap.className = "q5-axis";
+      const axis = document.createElement("div");
+      axis.className = "axis";
+      [0, maxAxis / 3, maxAxis * 2 / 3, maxAxis].forEach(value => addText(axis, "span", "", `${value.toFixed(0)}`));
+      axisWrap.append(axis);
+      chart.append(axisWrap);
+      document.getElementById("q5-chart").replaceChildren(chart);
+    }
+
+    function renderQ5Table(areas) {
+      const body = document.getElementById("q5-table");
+      const fastestMedian = areas[areas.length - 1].median;
+      areas.forEach(area => {
+        const row = document.createElement("tr");
+        if (area.median === areas[0].median) row.className = "winner-row";
+        else if (area.median === fastestMedian) row.className = "fastest-row";
+        [area.name, days(area.median), area.sales.toLocaleString("en-US")]
+          .forEach(value => addText(row, "td", "", value));
+        body.append(row);
+      });
+    }
+
     fetch("data/college_town_home_sales.csv")
       .then(response => { if (!response.ok) throw new Error("Sale data could not be loaded."); return response.text(); })
       .then(csv => {
         const validGrouped = new Map();
         const allGrouped = new Map();
+        const campusDays = new Map();
         let qualifyingSales = 0;
         for (const sale of parseCSV(csv)) {
           const price = Number(sale.sale_price);
@@ -659,6 +784,12 @@
             if (!validGrouped.has(key)) validGrouped.set(key, { city: sale.city, state: sale.state, prices: [] });
             validGrouped.get(key).prices.push(price);
             qualifyingSales++;
+            const listTime = Date.parse(`${sale.list_date}T00:00:00Z`);
+            const contractTime = Date.parse(`${sale.contract_date}T00:00:00Z`);
+            if (sale.list_date && sale.contract_date && Number.isFinite(listTime) && Number.isFinite(contractTime)) {
+              if (!campusDays.has(sale.university)) campusDays.set(sale.university, []);
+              campusDays.get(sale.university).push((contractTime - listTime) / 86400000);
+            }
           }
         }
         const cities = [...validGrouped.values()].map(town => ({ ...town, sales: town.prices.length, median: median(town.prices) }))
@@ -754,6 +885,20 @@
         renderQ4Table(q4Areas);
         document.getElementById("q4-loading").hidden = true;
         document.getElementById("q4-content").hidden = false;
+
+        const q5Areas = [...campusDays.entries()].map(([name, values]) => ({ name, median: median([...values]), sales: values.length }))
+          .sort((a, b) => b.median - a.median || a.name.localeCompare(b.name));
+        if (!q5Areas.length) throw new Error("Days-on-market data could not be analyzed.");
+        const slowest = q5Areas[0];
+        const fastestMedian = q5Areas[q5Areas.length - 1].median;
+        const fastest = q5Areas.filter(area => area.median === fastestMedian);
+        const fastestNames = fastest.map(area => area.name).join(", ").replace(/, ([^,]*)$/, " and $1");
+        document.getElementById("q5-answer").textContent = `${slowest.name} is the slowest campus area, with a median of ${days(slowest.median)} across ${slowest.sales.toLocaleString("en-US")} sales.`;
+        document.getElementById("q5-explanation").textContent = `${fastestNames} are tied for fastest, each with a median of ${days(fastestMedian)}. Days on market is measured only for sales with both list and contract dates.`;
+        renderQ5Chart(q5Areas);
+        renderQ5Table(q5Areas);
+        document.getElementById("q5-loading").hidden = true;
+        document.getElementById("q5-content").hidden = false;
       })
       .catch(() => {
         const state = document.getElementById("loading-state");
@@ -768,6 +913,9 @@
         const q4State = document.getElementById("q4-loading");
         q4State.className = "error";
         q4State.textContent = "Sale data could not be loaded.";
+        const q5State = document.getElementById("q5-loading");
+        q5State.className = "error";
+        q5State.textContent = "Sale data could not be loaded.";
       });
   </script>
 </body>

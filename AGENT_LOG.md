@@ -35,3 +35,9 @@ Copy this outline for each entry:
 - **Asked:** "确定"
 - **Agent produced:** After the Q4 preview was confirmed, added an English section comparing campus-area median sale prices in 2024 and 2025. It includes a diverging percentage-change chart, an answer naming the largest increase and every decrease, and a table with both medians and sales counts.
 - **Checked or changed:** Recomputed the results from `sale_date`, `university`, and `sale_price` in the CSV, using the inclusive $10,000–$5,000,000 price scope. University of Illinois Urbana-Champaign has the largest increase (+7.6%); University of California, Davis (−1.7%) and The University of North Carolina at Chapel Hill (−4.6%) declined. All 11 campus areas have sales in both years. Browser preview was unavailable, so the section was not visually checked there. Kept the change on `part2-q1`, away from `main`.
+
+## 2026-12-13: Build Q5 days-on-market comparison
+
+- **Asked:** "确认"
+- **Agent produced:** Added an English Q5 section with campus-area median days-on-market bars, slowest and fastest callouts, sale counts in the chart, and a complete results table.
+- **Checked or changed:** Recomputed `contract_date - list_date` for rows with both dates and prices from $10,000 to $5,000,000. There are 28,028 qualifying sales across 11 campus areas. Georgia is slowest at 27.0 days (2,278 sales). Illinois Urbana-Champaign, Michigan, Virginia and Wisconsin-Madison tie for fastest at 7.0 days. Checked that no included dates produce negative durations and ran `git diff --check`; browser preview was unavailable. The change remains on `part2-q1`, away from `main`.
