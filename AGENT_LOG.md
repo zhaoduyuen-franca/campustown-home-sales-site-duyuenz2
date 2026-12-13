@@ -83,3 +83,15 @@ Copy this outline for each entry:
 - **Asked:** "可以，目前只需要修改一个问题，part1 Graded questions和part2 insights后不需要跟多少points，后续part也不需要，去掉point后，来看part3怎么完成"
 - **Agent produced:** Removed the point totals from the Part 1 and Part 2 headings. Future part headings will follow the same no-points format.
 - **Checked or changed:** Confirmed the page no longer has point totals in its Part 1 or Part 2 headings and ran `git diff --check`. Reviewed the Part 3 rubric against current page features to prepare a staged implementation proposal; no Part 3 features have been changed yet.
+
+## 2026-12-13: Part 3 feature 1 explorer controls
+
+- **Asked:** "可以，这四个顺序每个顺序内会完成哪些标号的功能页请列出（如果一个功能可能不止一个顺序也可以说明），现在开始制作part3"
+- **Agent produced:** Added a Part 3 navigation anchor and a separate Explore section with campus, city, sale-year, bedroom-count, and valid-price filters. Matching-sale count, median price, and a city median-price bar chart update from the CSV.
+- **Checked or changed:** Kept the explore filter state isolated so it cannot change the fixed full-dataset answers in Q1–Q6. Enforced the inclusive $10,000–$5,000,000 price scope, included an empty-match message, and added tablet/phone control layouts. The first phase covers feature #1; features #3, #4, and #5 are planned for phase 2, #2, #6, and #7 for phase 3, and #8, #9, and #10 for phase 4. No dataset files were edited.
+
+## 2026-12-13: Complete Part 3 required features
+
+- **Asked:** "可以，这四个顺序每个顺序内会完成哪些标号的功能页请列出（如果一个功能可能不止一个顺序也可以说明），现在开始制作part3"
+- **Agent produced:** Completed the Part 3 Explore area. Phase 1 covers #1 (campus/city, year, bedrooms, and valid-price filters with dynamic sale count, median, and chart). Phase 2 covers #3 (miles-to-campus slider and synchronized number bounds), #4 (garage, basement, and fireplace with Any/Yes/No/Unknown), and #5 (filter state in the URL with a copy-link button). Phase 3 covers #2 (interactive city map using median sale coordinates), #6 (two-city side-by-side median and count comparison), and #7 (sortable results table). Phase 4 covers #8 (responsive layout), #9 (light/dark theme), and #10 (Data & Methods source citation and analysis rules). Feature #5 shares settings introduced in phases 1–3; responsive layout #8 applies across every section.
+- **Checked or changed:** Kept Part 3 filters separate from the fixed Q1–Q6 results. Map markers select city filters; comparisons use their selected cities and shared non-location filters. The valid-price scope and inclusive endpoints are enforced, blanks in home-feature fields map to Unknown, and no-sales/error states are described in English. The data citation follows the description sheet. Ran `git diff --check`; no dataset files were edited.
