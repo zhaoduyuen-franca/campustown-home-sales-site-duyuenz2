@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A data-led report on home sales in college towns, comparing median prices and mean-to-median gaps.">
-  <title>College-town home sales | Q1–Q3</title>
+  <meta name="description" content="A data-led report on college-town home sales, comparing median prices, mean-to-median gaps, city rankings, and annual campus-area changes.">
+  <title>College-town home sales | Q1–Q4</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -109,6 +109,24 @@
     .q3-table th, .q3-table td { text-align: left; }
     .q3-table th:not(:first-child), .q3-table td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .q3-table .moved-row td { color: #a64320; font-weight: 750; }
+    .q4-section { margin-top: 34px; }
+    .q4-answer { margin: 0 0 24px; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+    .q4-answer p { margin: 0; }
+    .q4-answer p + p { margin-top: 8px; }
+    .q4-answer strong { color: #a64320; }
+    .q4-head, .q4-row { display: grid; grid-template-columns: minmax(190px, 255px) minmax(120px, 1fr) minmax(70px, 90px); gap: 14px; align-items: center; }
+    .q4-head { margin-bottom: 12px; color: var(--muted); font-size: .74rem; font-weight: 700; }
+    .q4-head span:last-child, .q4-change { text-align: right; }
+    .q4-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .q4-row { font-size: .79rem; }
+    .q4-area { text-align: right; overflow-wrap: anywhere; }
+    .q4-track { position: relative; height: 20px; border-radius: 3px; background: linear-gradient(to right, transparent calc(50% - 1px), var(--muted) calc(50% - 1px), var(--muted) calc(50% + 1px), transparent calc(50% + 1px)), linear-gradient(to right, transparent calc(25% - 1px), var(--line) calc(25% - 1px), var(--line) 25%, transparent 25%, transparent 75%, var(--line) 75%, var(--line) calc(75% + 1px), transparent calc(75% + 1px)); }
+    .q4-bar { position: absolute; top: 3px; left: var(--bar-left); width: var(--bar-width); min-width: 2px; height: 14px; border-radius: 3px; background: var(--bar); }
+    .q4-row.is-largest .q4-bar { background: var(--accent); }
+    .q4-row.is-largest .q4-area, .q4-row.is-largest .q4-change { color: #a64320; font-weight: 800; }
+    .q4-row.is-decrease .q4-bar { background: #63819a; }
+    .q4-change { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .q4-table td:nth-child(n+2), .q4-table th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
     details { margin-top: 20px; border-top: 1px solid var(--line); }
     summary { width: fit-content; padding: 14px 0 2px; color: #285b86; cursor: pointer; font-size: .84rem; font-weight: 700; }
     summary:hover { color: #173c5a; }
@@ -152,6 +170,10 @@
       .q3-table th, .q3-table td { padding: 7px 4px; font-size: .72rem; }
       .q3-table th:first-child, .q3-table td:first-child { width: 40%; white-space: normal; }
       .q3-table th:not(:first-child), .q3-table td:not(:first-child) { width: 20%; }
+      .q4-head, .q4-row { grid-template-columns: minmax(100px, 1fr) minmax(80px, 1fr) minmax(52px, 62px); gap: 7px; }
+      .q4-row { font-size: .68rem; }
+      .q4-head { font-size: .62rem; }
+      .q4-list { gap: 10px; }
       th, td { padding: 9px 7px; }
     }
   </style>
@@ -165,7 +187,7 @@
 
     <div class="hero">
       <div>
-        <p class="eyebrow">The analysis · Questions 1 to 3 of 10</p>
+        <p class="eyebrow">The analysis · Questions 1 to 4 of 10</p>
         <h1>Where college-town home prices lead</h1>
         <p class="intro">Median sale prices offer a straightforward way to compare 18 communities around 11 university campuses.</p>
       </div>
@@ -278,9 +300,38 @@
       </div>
     </section>
 
+    <section class="q4-section" aria-labelledby="q4-title">
+      <div class="question-label"><span>Q4</span> Campus-area price changes</div>
+      <h2 id="q4-title">How did median sale prices change from 2024 to 2025?</h2>
+      <p class="section-intro">Compare each campus area’s annual median sale price using sales dated in 2024 or 2025 and priced from $10,000 to $5,000,000, inclusive. Percent change is (2025 median − 2024 median) ÷ 2024 median.</p>
+
+      <div id="q4-loading" class="loading" role="status">Loading sale data…</div>
+      <div id="q4-content" hidden>
+        <div class="q4-answer">
+          <p class="answer-label">Answer</p>
+          <p id="q4-answer"></p>
+          <p id="q4-explanation"></p>
+        </div>
+        <h3 class="chart-title">Median sale price change by campus area</h3>
+        <p class="chart-subtitle">2024 to 2025 · ordered from largest increase to largest decrease</p>
+        <div id="q4-chart" aria-label="Diverging bar chart of campus-area median sale price percent changes"></div>
+        <p class="axis-title">Percent change in median sale price · decrease ← 0 → increase</p>
+
+        <details>
+          <summary>View every campus area’s medians and sales as a table</summary>
+          <div class="table-wrap">
+            <table class="q4-table">
+              <thead><tr><th scope="col">Campus area</th><th scope="col">2024 median and sales</th><th scope="col">2025 median and sales</th><th scope="col">Change</th></tr></thead>
+              <tbody id="q4-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <footer>
       <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Rows are not deduplicated by address.</p>
+      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Rows are not deduplicated by address.</p>
     </footer>
   </main>
 
@@ -538,6 +589,60 @@
       });
     }
 
+    function renderQ4Chart(areas) {
+      const chart = document.createElement("div");
+      const heading = document.createElement("div");
+      heading.className = "q4-head";
+      addText(heading, "span", "", "Campus area");
+      const axis = document.createElement("div");
+      axis.style.display = "flex";
+      axis.style.justifyContent = "space-between";
+      ["−8%", "0", "+8%"].forEach(label => addText(axis, "span", "", label));
+      heading.append(axis);
+      addText(heading, "span", "", "Change");
+      chart.append(heading);
+
+      const list = document.createElement("ol");
+      list.className = "q4-list";
+      list.setAttribute("aria-label", "Campus areas ranked by change in median sale price from 2024 to 2025");
+      const scale = 8;
+      areas.forEach(area => {
+        const row = document.createElement("li");
+        row.className = `q4-row${area.change === areas[0].change ? " is-largest" : ""}${area.change < 0 ? " is-decrease" : ""}`;
+        const movement = Math.abs(area.change) / scale * 50;
+        const left = area.change >= 0 ? 50 : 50 - movement;
+        row.setAttribute("aria-label", `${area.name}: 2024 median ${dollar(area.median2024)} across ${area.sales2024.toLocaleString("en-US")} sales; 2025 median ${dollar(area.median2025)} across ${area.sales2025.toLocaleString("en-US")} sales; change ${percent(area.change)}.`);
+        addText(row, "span", "q4-area", area.name);
+        const track = document.createElement("span");
+        track.className = "q4-track";
+        track.setAttribute("role", "img");
+        track.setAttribute("aria-label", `Median change ${percent(area.change)}`);
+        track.title = `${area.name} · 2024 ${dollar(area.median2024)} · 2025 ${dollar(area.median2025)} · ${percent(area.change)}`;
+        const bar = document.createElement("span");
+        bar.className = "q4-bar";
+        bar.style.setProperty("--bar-left", `${left}%`);
+        bar.style.setProperty("--bar-width", `${movement}%`);
+        bar.setAttribute("aria-hidden", "true");
+        track.append(bar);
+        row.append(track);
+        addText(row, "span", "q4-change", percent(area.change));
+        list.append(row);
+      });
+      chart.append(list);
+      document.getElementById("q4-chart").replaceChildren(chart);
+    }
+
+    function renderQ4Table(areas) {
+      const body = document.getElementById("q4-table");
+      areas.forEach((area, index) => {
+        const row = document.createElement("tr");
+        if (area.change === areas[0].change) row.className = "winner-row";
+        [area.name, `${dollar(area.median2024)} (${area.sales2024.toLocaleString("en-US")} sales)`, `${dollar(area.median2025)} (${area.sales2025.toLocaleString("en-US")} sales)`, percent(area.change)]
+          .forEach(value => addText(row, "td", "", value));
+        body.append(row);
+      });
+    }
+
     fetch("data/college_town_home_sales.csv")
       .then(response => { if (!response.ok) throw new Error("Sale data could not be loaded."); return response.text(); })
       .then(csv => {
@@ -623,6 +728,32 @@
         renderQ3Table(q3Cities);
         document.getElementById("q3-loading").hidden = true;
         document.getElementById("q3-content").hidden = false;
+
+        const campusPrices = new Map();
+        for (const sale of parseCSV(csv)) {
+          const price = Number(sale.sale_price);
+          const year = sale.sale_date.slice(0, 4);
+          if (!Number.isFinite(price) || price < 10000 || price > 5000000 || !["2024", "2025"].includes(year)) continue;
+          const key = sale.university;
+          if (!campusPrices.has(key)) campusPrices.set(key, { name: key, 2024: [], 2025: [] });
+          campusPrices.get(key)[year].push(price);
+        }
+        const q4Areas = [...campusPrices.values()].map(area => {
+          const median2024 = median(area["2024"]);
+          const median2025 = median(area["2025"]);
+          return { name: area.name, sales2024: area["2024"].length, sales2025: area["2025"].length, median2024, median2025, change: (median2025 - median2024) / median2024 * 100 };
+        }).sort((a, b) => b.change - a.change || a.name.localeCompare(b.name));
+        if (!q4Areas.length || q4Areas.some(area => !area.sales2024 || !area.sales2025)) throw new Error("Campus-area data could not be analyzed.");
+        const biggestIncrease = q4Areas[0];
+        const topIncreases = q4Areas.filter(area => Math.abs(area.change - biggestIncrease.change) < 1e-9);
+        const decreases = q4Areas.filter(area => area.change < 0);
+        const topIncreaseNames = topIncreases.map(area => area.name).join(" and ");
+        document.getElementById("q4-answer").textContent = `${topIncreaseNames} had the largest increase: the median rose ${percent(biggestIncrease.change)} from 2024 to 2025${topIncreases.length === 1 ? `, from ${dollar(biggestIncrease.median2024)} to ${dollar(biggestIncrease.median2025)}` : ""}.`;
+        document.getElementById("q4-explanation").textContent = `${decreases.length} campus areas had a decrease: ${decreases.map(area => `${area.name} (${percent(area.change)})`).join(" and ")}. The calculation uses the same inclusive price scope in both years.`;
+        renderQ4Chart(q4Areas);
+        renderQ4Table(q4Areas);
+        document.getElementById("q4-loading").hidden = true;
+        document.getElementById("q4-content").hidden = false;
       })
       .catch(() => {
         const state = document.getElementById("loading-state");
@@ -634,6 +765,9 @@
         const q3State = document.getElementById("q3-loading");
         q3State.className = "error";
         q3State.textContent = "Sale data could not be loaded.";
+        const q4State = document.getElementById("q4-loading");
+        q4State.className = "error";
+        q4State.textContent = "Sale data could not be loaded.";
       });
   </script>
 </body>

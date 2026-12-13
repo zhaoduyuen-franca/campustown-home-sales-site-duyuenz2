@@ -29,3 +29,9 @@ Copy this outline for each entry:
 - **Asked:** "确认"
 - **Agent produced:** Added an English Q3 answer, a slope chart comparing city mean-price ranks from all rows and from the inclusive $10,000–$5,000,000 price scope, a mobile rank list, and a table of every city’s ranks.
 - **Checked or changed:** Recomputed both sets of mean-price ranks from the CSV. The full dataset has 35,442 sales and the price rule retains 35,371. Madison rises from rank 10 to 9, State College from 11 to 10, and Athens falls from 9 to 11; 15 cities keep their ranks. A browser preview was not available in this turn, so this change was not visually checked there. The work remains off `main`.
+
+## 2026-12-13: Build Q4 campus-area price changes
+
+- **Asked:** "确定"
+- **Agent produced:** After the Q4 preview was confirmed, added an English section comparing campus-area median sale prices in 2024 and 2025. It includes a diverging percentage-change chart, an answer naming the largest increase and every decrease, and a table with both medians and sales counts.
+- **Checked or changed:** Recomputed the results from `sale_date`, `university`, and `sale_price` in the CSV, using the inclusive $10,000–$5,000,000 price scope. University of Illinois Urbana-Champaign has the largest increase (+7.6%); University of California, Davis (−1.7%) and The University of North Carolina at Chapel Hill (−4.6%) declined. All 11 campus areas have sales in both years. Browser preview was unavailable, so the section was not visually checked there. Kept the change on `part2-q1`, away from `main`.
