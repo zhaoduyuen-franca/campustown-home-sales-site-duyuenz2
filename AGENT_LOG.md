@@ -107,3 +107,9 @@ Copy this outline for each entry:
 - **Asked:** "好的，现在进行part4，根据part4的7个要求，认真复核是否完成，如果没有请根据要求进一步完善"
 - **Agent produced:** Added the open-source DM Sans and Source Serif 4 type families, clarified the heading/body hierarchy, and moved focus, chart grid, marker, and input-border colors into theme-aware palette tokens.
 - **Checked or changed:** Audited the theme tokens after replacing hard-coded colors, fixed a self-referencing focus token caught during review, and ran `git diff --check`. The browser preview is not yet available in this round.
+
+## 2026-12-13: Part 4 design round 2 — chart labels and themed tooltips
+
+- **Asked:** "好的，现在进行part4，根据part4的7个要求，认真复核是否完成，如果没有请根据要求进一步完善"
+- **Agent produced:** Replaced the browser-native chart hover hints with a shared, theme-aware tooltip that also appears when a chart mark receives keyboard focus. Added an explicit monthly-count axis label to Q9.
+- **Checked or changed:** Audited all eight dynamic chart tooltip strings and confirmed the existing chart headings and axis captions for Q1–Q10, then clarified Q9's count scale. Ran `git diff --check`; no browser preview was run.

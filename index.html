@@ -102,6 +102,8 @@
     .chart-row.is-highest .city-name, .chart-row.is-highest .chart-value { font-weight: 800; }
     .chart-value { font-size: .79rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .axis-title { margin: 17px 0 0; color: var(--muted); font-size: .76rem; text-align: center; }
+    [data-chart-tooltip]:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+    .chart-tooltip { position: fixed; z-index: 2000; max-width: min(320px, calc(100vw - 24px)); padding: 8px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--ink); color: var(--panel); box-shadow: 0 8px 24px rgb(0 0 0 / 20%); font-size: .76rem; line-height: 1.4; pointer-events: none; }
     .q2-section { margin-top: 34px; }
     .q2-legend { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 0 0 15px; color: var(--muted); font-size: .78rem; }
     .legend-item { display: inline-flex; align-items: center; gap: 7px; }
@@ -811,6 +813,7 @@
         <h3 class="chart-title">Sales by month</h3>
         <p class="chart-subtitle" id="q9-chart-subtitle"></p>
         <div id="q9-chart" aria-label="Horizontal bar chart of monthly sale counts from January through December"></div>
+        <p class="axis-title">Monthly sales (number of sales)</p>
         <details>
           <summary>View the monthly counts as a table</summary>
           <div class="table-wrap">
@@ -1025,6 +1028,56 @@
       return element;
     }
 
+    function setChartTooltip(element, text) {
+      element.dataset.chartTooltip = text;
+      element.tabIndex = 0;
+    }
+
+    function initializeChartTooltips() {
+      const tooltip = document.createElement("div");
+      tooltip.className = "chart-tooltip";
+      tooltip.id = "chart-tooltip";
+      tooltip.setAttribute("role", "tooltip");
+      tooltip.hidden = true;
+      document.body.append(tooltip);
+      let activeTarget = null;
+      const show = (target, x, y) => {
+        activeTarget = target;
+        tooltip.textContent = target.dataset.chartTooltip;
+        tooltip.hidden = false;
+        target.setAttribute("aria-describedby", tooltip.id);
+        const rect = target.getBoundingClientRect();
+        const left = Math.max(8, Math.min(x ?? rect.left + rect.width / 2, window.innerWidth - 8));
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${Math.max(8, (y ?? rect.top) - tooltip.offsetHeight - 10)}px`;
+        tooltip.style.transform = `translateX(${left > window.innerWidth / 2 ? "-100%" : "0"})`;
+      };
+      const hide = () => {
+        if (activeTarget) activeTarget.removeAttribute("aria-describedby");
+        activeTarget = null;
+        tooltip.hidden = true;
+      };
+      document.addEventListener("pointerover", event => {
+        const target = event.target.closest?.("[data-chart-tooltip]");
+        if (!target || target === activeTarget) return;
+        show(target, event.clientX, event.clientY);
+      });
+      document.addEventListener("pointermove", event => {
+        if (activeTarget && document.activeElement !== activeTarget) show(activeTarget, event.clientX, event.clientY);
+      });
+      document.addEventListener("pointerout", event => {
+        if (activeTarget && !activeTarget.contains(event.relatedTarget)) hide();
+      });
+      document.addEventListener("focusin", event => {
+        const target = event.target.closest?.("[data-chart-tooltip]");
+        if (target) show(target);
+      });
+      document.addEventListener("focusout", event => {
+        if (activeTarget === event.target) hide();
+      });
+      document.addEventListener("keydown", event => { if (event.key === "Escape") hide(); });
+    }
+
     function initializeThemeToggle() {
       const button = document.getElementById("theme-toggle");
       let savedTheme = "";
@@ -1045,6 +1098,7 @@
     }
 
     initializeThemeToggle();
+    initializeChartTooltips();
 
     function savePart3Url(values) {
       const defaults = { campus: "", city: "", year: "", beds: "", minPrice: "10000", maxPrice: "5000000", minMiles: "0.2", maxMiles: "15.1", garage: "", basement: "", fireplace: "", mapCity: "", compareA: "", compareB: "" };
@@ -1465,7 +1519,7 @@
         track.className = "pair-track";
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", `Median ${dollar(town.median)}; mean ${dollar(town.mean)}`);
-        track.title = `${town.city}, ${town.state} · Median ${dollar(town.median)} · Mean ${dollar(town.mean)} · Gap ${percent(town.gap)}`;
+        setChartTooltip(track, `${town.city}, ${town.state} · Median ${dollar(town.median)} · Mean ${dollar(town.mean)} · Gap ${percent(town.gap)}`);
         const medianPosition = town.median / maxAxis * 100;
         const meanPosition = town.mean / maxAxis * 100;
         track.style.setProperty("--range-left", `${Math.min(medianPosition, meanPosition)}%`);
@@ -1631,7 +1685,7 @@
         track.className = "q4-track";
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", `Median change ${percent(area.change)}`);
-        track.title = `${area.name} · 2024 ${dollar(area.median2024)} · 2025 ${dollar(area.median2025)} · ${percent(area.change)}`;
+        setChartTooltip(track, `${area.name} · 2024 ${dollar(area.median2024)} · 2025 ${dollar(area.median2025)} · ${percent(area.change)}`);
         const bar = document.createElement("span");
         bar.className = "q4-bar";
         bar.style.setProperty("--bar-left", `${left}%`);
@@ -1686,7 +1740,7 @@
         track.className = "q5-track";
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", `Median ${days(area.median)}`);
-        track.title = `${area.name} · ${days(area.median)} · ${area.sales.toLocaleString("en-US")} sales`;
+        setChartTooltip(track, `${area.name} · ${days(area.median)} · ${area.sales.toLocaleString("en-US")} sales`);
         const bar = document.createElement("span");
         bar.className = "q5-bar";
         bar.style.setProperty("--bar-width", `${area.median / maxAxis * 100}%`);
@@ -1747,7 +1801,7 @@
         track.className = "q6-track";
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", `Tax burden ${percent(area.rate)}`);
-        track.title = `${area.name} · Tax ${dollar(area.taxTotal)} ÷ sale price ${dollar(area.priceTotal)} · ${percent(area.rate)} · ${area.sales.toLocaleString("en-US")} sales`;
+        setChartTooltip(track, `${area.name} · Tax ${dollar(area.taxTotal)} ÷ sale price ${dollar(area.priceTotal)} · ${percent(area.rate)} · ${area.sales.toLocaleString("en-US")} sales`);
         const bar = document.createElement("span");
         bar.className = "q6-bar";
         bar.style.setProperty("--bar-width", `${area.rate / maxAxis * 100}%`);
@@ -1811,7 +1865,7 @@
         track.className = `q7-track${town.sales ? "" : " no-sales"}`;
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", town.sales ? `Median sale price ${priceText}` : "No sales for this bedroom count");
-        track.title = town.sales ? `${town.city}, ${town.state} · ${bedroomCount} bedrooms · Median ${priceText} · ${town.sales.toLocaleString("en-US")} sales` : `${town.city}, ${town.state} · No ${bedroomCount}-bedroom sales`;
+        setChartTooltip(track, town.sales ? `${town.city}, ${town.state} · ${bedroomCount} bedrooms · Median ${priceText} · ${town.sales.toLocaleString("en-US")} sales` : `${town.city}, ${town.state} · No ${bedroomCount}-bedroom sales`);
         const bar = document.createElement("span");
         bar.className = "q7-bar";
         if (town.sales) bar.style.setProperty("--bar-width", `${town.median / maxAxis * 100}%`);
@@ -1916,7 +1970,7 @@
         track.className = `q8-track${town.sales ? "" : " no-sales"}`;
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", town.sales ? `Median ${medianText}` : "No sales in this price range");
-        track.title = town.sales ? `${town.city}, ${town.state} · ${medianText} · ${town.sales.toLocaleString("en-US")} sales` : `${town.city}, ${town.state} · No eligible sales`;
+        setChartTooltip(track, town.sales ? `${town.city}, ${town.state} · ${medianText} · ${town.sales.toLocaleString("en-US")} sales` : `${town.city}, ${town.state} · No eligible sales`);
         const bar = document.createElement("span");
         bar.className = "q8-bar";
         if (town.sales) bar.style.setProperty("--bar-width", `${town.median / maxAxis * 100}%`);
@@ -2017,7 +2071,7 @@
         track.className = `q9-track${count ? "" : " no-sales"}`;
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", `${count.toLocaleString("en-US")} sales`);
-        track.title = `${monthNames[index]} ${year} · ${count.toLocaleString("en-US")} sales`;
+        setChartTooltip(track, `${monthNames[index]} ${year} · ${count.toLocaleString("en-US")} sales`);
         const bar = document.createElement("span");
         bar.className = "q9-bar";
         if (count) bar.style.setProperty("--bar-width", `${count / maxAxis * 100}%`);
@@ -2092,7 +2146,7 @@
         track.className = `q10-track${bin.count ? "" : " no-sales"}`;
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", `${bin.count.toLocaleString("en-US")} sales`);
-        track.title = `${bin.start} to less than ${bin.end} miles · ${bin.count.toLocaleString("en-US")} sales${isMedian ? " · contains the median" : ""}`;
+        setChartTooltip(track, `${bin.start} to less than ${bin.end} miles · ${bin.count.toLocaleString("en-US")} sales${isMedian ? " · contains the median" : ""}`);
         const bar = document.createElement("span");
         bar.className = "q10-bar";
         if (bin.count) bar.style.setProperty("--bar-width", `${bin.count / maxAxis * 100}%`);
