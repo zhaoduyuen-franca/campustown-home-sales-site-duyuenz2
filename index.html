@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A data-led report on college-town home sales, comparing median prices, mean-to-median gaps, city rankings, and annual campus-area changes.">
-  <title>College-town home sales | Q1–Q6</title>
+  <title>College-town home sales | Q1–Q7</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -168,6 +168,32 @@
     .q6-axis { display: grid; grid-template-columns: minmax(180px, 245px) minmax(100px, 1fr) minmax(70px, 85px); gap: 12px; margin-top: 5px; }
     .q6-axis .axis { grid-column: 2; }
     .q6-table td:last-child, .q6-table th:last-child { text-align: right; white-space: nowrap; }
+    .q7-section { margin-top: 34px; }
+    .q7-control { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; margin: 20px 0 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+    .q7-control label { font-size: .88rem; font-weight: 700; }
+    .q7-control input { width: 104px; padding: 9px 11px; border: 1px solid #a9aaa3; border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
+    .q7-control input:hover { border-color: var(--ink); }
+    .q7-control input:focus-visible { outline: 3px solid #81b5d7; outline-offset: 2px; }
+    .q7-help { color: var(--muted); font-size: .78rem; }
+    .q7-answer { margin: 0 0 24px; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+    .q7-answer p { margin: 0; }
+    .q7-answer p + p { margin-top: 8px; }
+    .q7-head, .q7-row { display: grid; grid-template-columns: minmax(180px, 245px) minmax(100px, 1fr) minmax(82px, 100px) minmax(65px, 78px); gap: 12px; align-items: center; }
+    .q7-head { margin-bottom: 10px; color: var(--muted); font-size: .73rem; font-weight: 700; }
+    .q7-head span:nth-last-child(-n+2), .q7-value, .q7-sales { text-align: right; font-variant-numeric: tabular-nums; }
+    .q7-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .q7-row { font-size: .79rem; }
+    .q7-city { text-align: right; overflow-wrap: anywhere; }
+    .q7-track { display: block; height: 16px; overflow: hidden; border-radius: 4px; background-color: var(--track); background-image: linear-gradient(to right, transparent calc(25% - 1px), var(--line) calc(25% - 1px), var(--line) 25%, transparent 25%, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) 50%, transparent 50%, transparent calc(75% - 1px), var(--line) calc(75% - 1px), var(--line) 75%, transparent 75%); }
+    .q7-bar { display: block; height: 100%; width: var(--bar-width); min-width: 2px; border-radius: inherit; background: var(--bar); }
+    .q7-row.is-lowest .q7-bar { background: var(--accent); }
+    .q7-row.is-lowest .q7-city, .q7-row.is-lowest .q7-value { color: #a64320; font-weight: 800; }
+    .q7-track.no-sales .q7-bar { display: none; }
+    .q7-value, .q7-sales { white-space: nowrap; }
+    .q7-axis { display: grid; grid-template-columns: minmax(180px, 245px) minmax(100px, 1fr) minmax(82px, 100px) minmax(65px, 78px); gap: 12px; margin-top: 5px; }
+    .q7-axis .axis { grid-column: 2; }
+    .q7-table td:nth-child(n+2), .q7-table th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+    .q7-empty { padding: 18px 20px; border-radius: 8px; background: var(--paper); color: var(--muted); }
     details { margin-top: 20px; border-top: 1px solid var(--line); }
     summary { width: fit-content; padding: 14px 0 2px; color: #285b86; cursor: pointer; font-size: .84rem; font-weight: 700; }
     summary:hover { color: #173c5a; }
@@ -190,6 +216,8 @@
       .answer-layout { grid-template-columns: 1fr; gap: 30px; }
       .q6-head, .q6-row { grid-template-columns: minmax(120px, 1fr) minmax(80px, 2fr) minmax(60px, 75px); gap: 8px; }
       .q6-axis { grid-template-columns: minmax(120px, 1fr) minmax(80px, 2fr) minmax(60px, 75px); gap: 8px; }
+      .q7-head, .q7-row { grid-template-columns: minmax(110px, 1fr) minmax(80px, 2fr) minmax(60px, 90px) minmax(54px, 70px); gap: 6px; }
+      .q7-axis { grid-template-columns: minmax(110px, 1fr) minmax(80px, 2fr) minmax(60px, 90px) minmax(54px, 70px); gap: 6px; }
     }
     @media (max-width: 430px) {
       .masthead { align-items: flex-start; }
@@ -236,6 +264,16 @@
       .q6-list { gap: 10px; }
       .q6-axis { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
       .q6-axis .axis { grid-column: 1; }
+      .q7-head, .q7-row { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 9px; }
+      .q7-head { display: none; }
+      .q7-city { text-align: left; }
+      .q7-track { grid-column: 1; }
+      .q7-value { grid-column: 2; grid-row: 2; }
+      .q7-sales { grid-column: 2; grid-row: 1; font-size: .65rem; }
+      .q7-row { font-size: .72rem; }
+      .q7-list { gap: 10px; }
+      .q7-axis { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
+      .q7-axis .axis { grid-column: 1; }
       th, td { padding: 9px 7px; }
     }
   </style>
@@ -249,7 +287,7 @@
 
     <div class="hero">
       <div>
-        <p class="eyebrow">The analysis · Questions 1 to 6 of 10</p>
+        <p class="eyebrow">The analysis · Questions 1 to 7 of 10</p>
         <h1>Where college-town home prices lead</h1>
         <p class="intro">Median sale prices offer a straightforward way to compare 18 communities around 11 university campuses.</p>
       </div>
@@ -449,9 +487,42 @@
       </div>
     </section>
 
+    <section class="q7-section" aria-labelledby="q7-title">
+      <div class="question-label"><span>Q7</span> Bedrooms and median price</div>
+      <h2 id="q7-title">Which city has the lowest median for a selected bedroom count?</h2>
+      <p class="section-intro">Compare city medians for homes with exactly the selected number of bedrooms. The inclusive $10,000–$5,000,000 price scope applies.</p>
+      <div class="q7-control">
+        <label for="q7-beds">Number of bedrooms</label>
+        <input id="q7-beds" type="number" min="0" step="1" value="3" inputmode="numeric">
+        <span class="q7-help">Enter an exact whole number. Results update as you type.</span>
+      </div>
+      <div id="q7-loading" class="loading" role="status">Loading sale data…</div>
+      <p id="q7-state" class="q7-empty" role="status" hidden></p>
+      <div id="q7-content" hidden>
+        <div class="q7-answer">
+          <p class="answer-label">Answer</p>
+          <p id="q7-answer"></p>
+          <p id="q7-explanation"></p>
+        </div>
+        <h3 class="chart-title">Median sale price by city</h3>
+        <p class="chart-subtitle" id="q7-chart-subtitle"></p>
+        <div id="q7-chart" aria-label="Ranked horizontal bar chart of city median sale price for the selected bedroom count"></div>
+        <p class="axis-title">Median sale price (USD)</p>
+        <details>
+          <summary>View every city’s median and sales count as a table</summary>
+          <div class="table-wrap">
+            <table class="q7-table">
+              <thead><tr><th scope="col">City</th><th scope="col">Median sale price</th><th scope="col">Sales used</th></tr></thead>
+              <tbody id="q7-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <footer>
       <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Q5 uses contract_date minus list_date and rows with both dates. Q6 sums tax and sale price for rows with tax above $0 and below 10% of sale price, then divides the totals. Rows are not deduplicated by address.</p>
+      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Q5 uses contract_date minus list_date and rows with both dates. Q6 sums tax and sale price for rows with tax above $0 and below 10% of sale price, then divides the totals. Q7 uses the exact selected beds value. Rows are not deduplicated by address.</p>
     </footer>
   </main>
 
@@ -889,6 +960,107 @@
       });
     }
 
+    function renderQ7Chart(towns, bedroomCount) {
+      const chart = document.createElement("div");
+      const heading = document.createElement("div");
+      heading.className = "q7-head";
+      addText(heading, "span", "", "City");
+      addText(heading, "span", "", "Median price");
+      addText(heading, "span", "", "Median");
+      addText(heading, "span", "", "Sales");
+      chart.append(heading);
+
+      const list = document.createElement("ol");
+      list.className = "q7-list";
+      list.setAttribute("aria-label", `City median sale prices for exactly ${bedroomCount} bedrooms, lowest to highest`);
+      const measured = towns.filter(town => town.sales > 0);
+      const lowest = Math.min(...measured.map(town => town.median));
+      const maxMedian = Math.max(...measured.map(town => town.median));
+      const maxAxis = Math.ceil(maxMedian / 250000) * 250000;
+      towns.forEach(town => {
+        const isLowest = town.sales > 0 && town.median === lowest;
+        const row = document.createElement("li");
+        row.className = `q7-row${isLowest ? " is-lowest" : ""}`;
+        const priceText = town.sales ? dollar(town.median) : "No sales";
+        row.setAttribute("aria-label", `${town.city}, ${town.state}: ${town.sales ? `${priceText} median` : "no sales"}, ${town.sales.toLocaleString("en-US")} sales for exactly ${bedroomCount} bedrooms.`);
+        addText(row, "span", "q7-city", `${town.city}, ${town.state}`);
+        const track = document.createElement("span");
+        track.className = `q7-track${town.sales ? "" : " no-sales"}`;
+        track.setAttribute("role", "img");
+        track.setAttribute("aria-label", town.sales ? `Median sale price ${priceText}` : "No sales for this bedroom count");
+        track.title = town.sales ? `${town.city}, ${town.state} · ${bedroomCount} bedrooms · Median ${priceText} · ${town.sales.toLocaleString("en-US")} sales` : `${town.city}, ${town.state} · No ${bedroomCount}-bedroom sales`;
+        const bar = document.createElement("span");
+        bar.className = "q7-bar";
+        if (town.sales) bar.style.setProperty("--bar-width", `${town.median / maxAxis * 100}%`);
+        bar.setAttribute("aria-hidden", "true");
+        track.append(bar);
+        row.append(track);
+        addText(row, "span", "q7-value", priceText);
+        addText(row, "span", "q7-sales", `${town.sales.toLocaleString("en-US")} sales`);
+        list.append(row);
+      });
+      chart.append(list);
+      const axisWrap = document.createElement("div");
+      axisWrap.className = "q7-axis";
+      const axis = document.createElement("div");
+      axis.className = "axis";
+      for (let tick = 0; tick <= 4; tick++) addText(axis, "span", "", dollar(maxAxis * tick / 4));
+      axisWrap.append(axis);
+      chart.append(axisWrap);
+      document.getElementById("q7-chart").replaceChildren(chart);
+    }
+
+    function renderQ7Table(towns) {
+      const body = document.getElementById("q7-table");
+      towns.forEach(town => {
+        const row = document.createElement("tr");
+        if (town.sales && town.median === Math.min(...towns.filter(item => item.sales).map(item => item.median))) row.className = "winner-row";
+        [town.city + ", " + town.state, town.sales ? dollar(town.median) : "No sales", town.sales.toLocaleString("en-US")]
+          .forEach(value => addText(row, "td", "", value));
+        body.append(row);
+      });
+    }
+
+    function updateQ7(input, allCities, groupedByBedrooms) {
+      const content = document.getElementById("q7-content");
+      const state = document.getElementById("q7-state");
+      const raw = input.value;
+      const bedroomCount = Number(raw);
+      if (raw === "" || !Number.isInteger(bedroomCount) || bedroomCount < 0) {
+        content.hidden = true;
+        state.textContent = "Enter a whole number of bedrooms greater than or equal to 0.";
+        state.hidden = false;
+        return;
+      }
+      const grouped = groupedByBedrooms.get(bedroomCount);
+      const towns = allCities.map(city => {
+        const match = grouped && grouped.get(`${city.city}\u0000${city.state}`);
+        return { city: city.city, state: city.state, sales: match ? match.prices.length : 0, median: match ? median([...match.prices]) : null };
+      }).sort((a, b) => {
+        if (!a.sales) return b.sales ? 1 : a.city.localeCompare(b.city);
+        if (!b.sales) return -1;
+        return a.median - b.median || a.city.localeCompare(b.city) || a.state.localeCompare(b.state);
+      });
+      const measured = towns.filter(town => town.sales > 0);
+      if (!measured.length) {
+        content.hidden = true;
+        state.textContent = `No valid sales were found for exactly ${bedroomCount} bedrooms. Try another whole number.`;
+        state.hidden = false;
+        return;
+      }
+      state.hidden = true;
+      const lowest = measured[0].median;
+      const winners = measured.filter(town => town.median === lowest);
+      const winnerPhrase = winners.map(town => `${town.city}, ${town.state} (${town.sales.toLocaleString("en-US")} sales)`).join(" and ");
+      const totalSales = measured.reduce((sum, town) => sum + town.sales, 0);
+      document.getElementById("q7-answer").textContent = `For exactly ${bedroomCount} bedrooms, the lowest city median is ${dollar(lowest)} in ${winnerPhrase}.`;
+      document.getElementById("q7-explanation").textContent = `The chart and table show all ${allCities.length} cities, with medians and counts for ${totalSales.toLocaleString("en-US")} in-scope sales. Cities with no matching sales are labeled “No sales.”`;
+      document.getElementById("q7-chart-subtitle").textContent = `Exactly ${bedroomCount} bedrooms · lowest median highlighted · $10,000–$5,000,000 sale-price scope`;
+      renderQ7Chart(towns, bedroomCount);
+      renderQ7Table(towns);
+      content.hidden = false;
+    }
+
     fetch("data/college_town_home_sales.csv")
       .then(response => { if (!response.ok) throw new Error("Sale data could not be loaded."); return response.text(); })
       .then(csv => {
@@ -896,6 +1068,7 @@
         const allGrouped = new Map();
         const campusDays = new Map();
         const campusTax = new Map();
+        const bedroomGrouped = new Map();
         let qualifyingSales = 0;
         for (const sale of parseCSV(csv)) {
           const price = Number(sale.sale_price);
@@ -907,6 +1080,13 @@
             if (!validGrouped.has(key)) validGrouped.set(key, { city: sale.city, state: sale.state, prices: [] });
             validGrouped.get(key).prices.push(price);
             qualifyingSales++;
+            const bedrooms = Number(sale.beds);
+            if (sale.beds.trim() !== "" && Number.isInteger(bedrooms) && bedrooms >= 0) {
+              if (!bedroomGrouped.has(bedrooms)) bedroomGrouped.set(bedrooms, new Map());
+              const byCity = bedroomGrouped.get(bedrooms);
+              if (!byCity.has(key)) byCity.set(key, { city: sale.city, state: sale.state, prices: [] });
+              byCity.get(key).prices.push(price);
+            }
             const annualTax = Number(sale.tax_annual_amount);
             if (annualTax > 0 && annualTax < price * 0.1) {
               if (!campusTax.has(sale.university)) campusTax.set(sale.university, { name: sale.university, taxTotal: 0, priceTotal: 0, sales: 0 });
@@ -1046,6 +1226,12 @@
         renderQ6Table(q6Areas);
         document.getElementById("q6-loading").hidden = true;
         document.getElementById("q6-content").hidden = false;
+
+        const q7Input = document.getElementById("q7-beds");
+        q7Input.addEventListener("input", () => updateQ7(q7Input, cities, bedroomGrouped));
+        q7Input.addEventListener("change", () => updateQ7(q7Input, cities, bedroomGrouped));
+        updateQ7(q7Input, cities, bedroomGrouped);
+        document.getElementById("q7-loading").hidden = true;
       })
       .catch(() => {
         const state = document.getElementById("loading-state");
@@ -1066,6 +1252,9 @@
         const q6State = document.getElementById("q6-loading");
         q6State.className = "error";
         q6State.textContent = "Sale data could not be loaded.";
+        const q7State = document.getElementById("q7-loading");
+        q7State.className = "error";
+        q7State.textContent = "Sale data could not be loaded.";
       });
   </script>
 </body>
