@@ -95,3 +95,9 @@ Copy this outline for each entry:
 - **Asked:** "可以，这四个顺序每个顺序内会完成哪些标号的功能页请列出（如果一个功能可能不止一个顺序也可以说明），现在开始制作part3"
 - **Agent produced:** Completed the Part 3 Explore area. Phase 1 covers #1 (campus/city, year, bedrooms, and valid-price filters with dynamic sale count, median, and chart). Phase 2 covers #3 (miles-to-campus slider and synchronized number bounds), #4 (garage, basement, and fireplace with Any/Yes/No/Unknown), and #5 (filter state in the URL with a copy-link button). Phase 3 covers #2 (interactive city map using median sale coordinates), #6 (two-city side-by-side median and count comparison), and #7 (sortable results table). Phase 4 covers #8 (responsive layout), #9 (light/dark theme), and #10 (Data & Methods source citation and analysis rules). Feature #5 shares settings introduced in phases 1–3; responsive layout #8 applies across every section.
 - **Checked or changed:** Kept Part 3 filters separate from the fixed Q1–Q6 results. Map markers select city filters; comparisons use their selected cities and shared non-location filters. The valid-price scope and inclusive endpoints are enforced, blanks in home-feature fields map to Unknown, and no-sales/error states are described in English. The data citation follows the description sheet. Ran `git diff --check`; no dataset files were edited.
+
+## 2026-12-13: Fix part label badges and prevent wrapping
+
+- **Asked:** "把part1-part3所有这个图标改掉，因为显示不完整，要求使用显示完整的方框来展示，不需要换行，都在一行内展示完成"
+- **Agent produced:** Replaced the clipped oval question/part badges with full-width rectangular labels and kept each label on a single line. Applied the shared treatment to Q1–Q10 and Part 2/3 labels as well.
+- **Checked or changed:** Set badges to size to their text, added no-wrap behavior to the label row, and reduced label spacing/type size on phone widths to keep long Part 3 feature labels on one line. Ran `git diff --check`.
