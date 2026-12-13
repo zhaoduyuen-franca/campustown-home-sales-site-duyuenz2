@@ -101,3 +101,9 @@ Copy this outline for each entry:
 - **Asked:** "把part1-part3所有这个图标改掉，因为显示不完整，要求使用显示完整的方框来展示，不需要换行，都在一行内展示完成"
 - **Agent produced:** Replaced the clipped oval question/part badges with full-width rectangular labels and kept each label on a single line. Applied the shared treatment to Q1–Q10 and Part 2/3 labels as well.
 - **Checked or changed:** Set badges to size to their text, added no-wrap behavior to the label row, and reduced label spacing/type size on phone widths to keep long Part 3 feature labels on one line. Ran `git diff --check`.
+
+## 2026-12-13: Part 4 design round 1 — typography and palette
+
+- **Asked:** "好的，现在进行part4，根据part4的7个要求，认真复核是否完成，如果没有请根据要求进一步完善"
+- **Agent produced:** Added the open-source DM Sans and Source Serif 4 type families, clarified the heading/body hierarchy, and moved focus, chart grid, marker, and input-border colors into theme-aware palette tokens.
+- **Checked or changed:** Audited the theme tokens after replacing hard-coded colors, fixed a self-referencing focus token caught during review, and ran `git diff --check`. The browser preview is not yet available in this round.
