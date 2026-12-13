@@ -71,3 +71,9 @@ Copy this outline for each entry:
 - **Asked:** "确认 Q10"
 - **Agent produced:** Added an English Q10 section with campus-area selection, maximum budget, and minimum-bedroom controls. The answer, matching-sale count, and one-mile distance histogram update when a control changes; the median distance band is highlighted.
 - **Checked or changed:** Recomputed the default University of Florida selection at a $400,000 budget and at least 3 bedrooms using the inclusive $10,000–$5,000,000 price scope. It includes 2,949 sales with a median campus distance of 3.8 miles. Ran `git diff --check`; browser preview was unavailable, so the section was not visually checked. Kept work on `part2-q1`, away from `main`.
+
+## 2026-12-13: Add Part 2 Insights and clarify section labels
+
+- **Asked:** "需要检查一下，上面10个问题是part1，如果没有标part1需要更改为part1，我不知道你的p1是什么，但是现在已经完成了图一的part1，接下来完成part2，继续在原网站范围内，做好不同section的分布"
+- **Agent produced:** Added explicit Part 1 and Part 2 headings with in-page navigation, then placed the ten graded questions under Part 1 and the separate P1/P2 Insights under Part 2. P1 explains the data sheet's “Some prices are impossible” issue with an Athens before/after table; P2 describes the coding-agent workflow.
+- **Checked or changed:** The user caught that “P1” could be confused with “Part 1.” I clarified both Insight labels as “Part 2 · P1/P2,” and explicitly connected P1 to the data description sheet issue. Recomputed Athens counts, rounded means, medians, and gaps from the CSV: 2,814 rows and 32.8% before the price rule; 2,805 rows and 23.1% after. Confirmed five low and four high Athens prices are excluded, with a maximum of $81,510,000. Both Insights were previewed and confirmed before finalizing. The page is English-only. Ran `git diff --check`; no dataset files were edited.

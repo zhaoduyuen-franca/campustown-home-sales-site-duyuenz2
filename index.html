@@ -270,6 +270,21 @@
     .q10-axis .axis { grid-column: 2; }
     .q10-table td:last-child, .q10-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
     .q10-state { padding: 18px 20px; border-radius: 8px; background: var(--paper); color: var(--muted); }
+    .part-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 10px; }
+    .part-nav a { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; color: #285b86; background: var(--panel); font-size: .82rem; font-weight: 700; text-decoration: none; }
+    .part-nav a:hover { border-color: #9aa8ad; background: #f8f8f4; }
+    .part-nav a:focus-visible { outline: 3px solid #81b5d7; outline-offset: 2px; }
+    .part-heading { margin: 40px 0 18px; padding: 23px 26px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(100deg, var(--panel), transparent); }
+    .part-heading .eyebrow { margin-bottom: 6px; }
+    .part-heading h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); }
+    .part-heading p:last-child { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+    .insight-section { margin-top: 22px; }
+    .insight-section .section-intro { margin-bottom: 18px; }
+    .insight-copy { max-width: 900px; font-size: .96rem; line-height: 1.7; }
+    .insight-copy p { margin: 0 0 14px; }
+    .insight-table { margin-top: 18px; }
+    .insight-table td:not(:first-child), .insight-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .insight-note { margin: 14px 0 0; padding: 13px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--ink); font-size: .88rem; }
     details { margin-top: 20px; border-top: 1px solid var(--line); }
     summary { width: fit-content; padding: 14px 0 2px; color: #285b86; cursor: pointer; font-size: .84rem; font-weight: 700; }
     summary:hover { color: #173c5a; }
@@ -366,6 +381,8 @@
       .q9-axis { margin-left: 98px; }
       .q10-head, .q10-row { grid-template-columns: minmax(85px, 110px) minmax(0, 1fr) minmax(42px, 52px); gap: 7px; }
       .q10-axis { grid-template-columns: minmax(85px, 110px) minmax(0, 1fr) minmax(42px, 52px); gap: 7px; }
+      .part-heading { margin-top: 30px; padding: 18px 12px; }
+      .insight-table th, .insight-table td { padding: 8px 6px; font-size: .72rem; }
       th, td { padding: 9px 7px; }
     }
   </style>
@@ -379,18 +396,29 @@
 
     <div class="hero">
       <div>
-        <p class="eyebrow">The analysis · Questions 1 to 10</p>
+        <p class="eyebrow">College-Town Home Sales · Final Project</p>
         <h1>Where college-town home prices lead</h1>
         <p class="intro">Median sale prices offer a straightforward way to compare 18 communities around 11 university campuses.</p>
       </div>
       <aside class="hero-note"><strong>How to read this report</strong>Each question has a written answer and a chart. Q1 and Q3–Q8 apply the $10,000–$5,000,000 price scope where specified. Q2 and Q9 use all rows.</aside>
     </div>
 
+    <nav class="part-nav" aria-label="Project parts">
+      <a href="#part-1">Part 1 · Graded questions</a>
+      <a href="#part-2">Part 2 · Insights</a>
+    </nav>
+
     <div class="metrics" aria-label="Dataset summary">
       <span class="metric"><strong id="city-count">—</strong>cities</span>
       <span class="metric"><strong id="sale-count">—</strong>sales within the price scope</span>
       <span class="metric">Sale prices from <strong>$10,000 to $5,000,000</strong></span>
     </div>
+
+    <header class="part-heading" id="part-1">
+      <p class="eyebrow">Part 1 · Graded questions · 50 points</p>
+      <h2>Q1–Q10 · Sales analysis</h2>
+      <p>Ten questions, each in its own section with a written answer and chart. Q7–Q10 respond to the selected settings.</p>
+    </header>
 
     <section aria-labelledby="q1-title">
       <div class="question-label"><span>Q1</span> Median sale price</div>
@@ -713,6 +741,46 @@
             </table>
           </div>
         </details>
+      </div>
+    </section>
+
+    <header class="part-heading" id="part-2">
+      <p class="eyebrow">Part 2 · Insights · 10 points</p>
+      <h2>What the data and analysis process revealed</h2>
+      <p>Two short reflections connect a data-quality decision to the results and describe the coding-agent workflow used to build this report.</p>
+    </header>
+
+    <section class="insight-section" aria-labelledby="p1-title">
+      <div class="question-label"><span>Part 2 · P1</span> Data quality insight</div>
+      <h2 id="p1-title">What changes when implausible sale prices are excluded?</h2>
+      <p class="section-intro">Data description sheet · “Some prices are impossible” · Athens, GA example</p>
+      <div class="insight-copy">
+        <p>The data description sheet flags a small number of sale prices far outside the expected range: 40 sales are below $10,000 and 31 are above $5,000,000. The records include a $0 sale and one at $81,510,000. For questions that call for a valid price, I applied the inclusive $10,000–$5,000,000 rule. Q2 and Q9 use all rows because their instructions explicitly say to do so.</p>
+        <p>Athens, Georgia, shows why the rule matters. Before filtering, its 2,814 sales had a mean of $491,377 and a median of $370,000, putting the mean 32.8% above the median. Nine Athens sales fell outside the range, including four above $5,000,000 and the $81.51 million record. After filtering, 2,805 sales remained. The median stayed at $370,000, while the mean fell by $35,738 to $455,639 and the gap fell to 23.1%.</p>
+        <p>This comparison shows how a small number of extreme values can pull an average upward while leaving the median unchanged. The price rule reduces that influence consistently across the questions where it applies. It is a scope rule, not proof that every excluded sale is false, so the site also states where the rule is used and where all rows are retained.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="insight-table">
+          <thead><tr><th scope="col">Athens measure</th><th scope="col">All rows</th><th scope="col">After price rule</th></tr></thead>
+          <tbody>
+            <tr><td>Sales</td><td>2,814</td><td>2,805</td></tr>
+            <tr><td>Mean sale price</td><td>$491,377</td><td>$455,639</td></tr>
+            <tr><td>Median sale price</td><td>$370,000</td><td>$370,000</td></tr>
+            <tr><td>Mean above median</td><td>32.8%</td><td>23.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="insight-note">The gap is computed as (mean − median) ÷ median. The nine excluded Athens sales include five below $10,000 and four above $5,000,000.</p>
+    </section>
+
+    <section class="insight-section" aria-labelledby="p2-title">
+      <div class="question-label"><span>Part 2 · P2</span> Working with a coding agent</div>
+      <h2 id="p2-title">How did the coding-agent workflow compare?</h2>
+      <p class="section-intro">Project reflection · calculations and presentation built together from the source CSV</p>
+      <div class="insight-copy">
+        <p>Using a coding agent let me describe each assignment question in ordinary language and then review the calculation and the page section together. A notebook would keep the analysis in cells, which is useful for trying formulas step by step, but I would still need to transfer the results into the website and keep those values synchronized. Here, the charts, written answers, tables, and interactive controls all calculate from the same CSV in the site.</p>
+        <p>The workflow also made it easier to refine details while the site was being built. For Q2, I called out the required gap formula, (mean minus median) divided by the median, and checked that the displayed answer followed it. For Q7–Q10, I asked for controls whose answers change with the selected bedroom count, price range, city and year, or campus criteria, rather than fixed examples. That brought the rubric requirements into the working page as each section took shape.</p>
+        <p>I also had to check the project structure, not just the numbers. The agent referred to the data-quality prompt as “P1” without first making clear that Q1–Q10 belong to Part 1. I corrected that by asking for explicit Part 1 and Part 2 headings and a separate Insights section. For this website, I preferred the agent workflow because I could steer the analysis and see how each answer would appear to a reader; I still needed to compare labels and results with the assignment and data sheet.</p>
       </div>
     </section>
 
