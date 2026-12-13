@@ -41,3 +41,9 @@ Copy this outline for each entry:
 - **Asked:** "确认"
 - **Agent produced:** Added an English Q5 section with campus-area median days-on-market bars, slowest and fastest callouts, sale counts in the chart, and a complete results table.
 - **Checked or changed:** Recomputed `contract_date - list_date` for rows with both dates and prices from $10,000 to $5,000,000. There are 28,028 qualifying sales across 11 campus areas. Georgia is slowest at 27.0 days (2,278 sales). Illinois Urbana-Champaign, Michigan, Virginia and Wisconsin-Madison tie for fastest at 7.0 days. Checked that no included dates produce negative durations and ran `git diff --check`; browser preview was unavailable. The change remains on `part2-q1`, away from `main`.
+
+## 2026-12-13: Build Q6 campus-area tax burden
+
+- **Asked:** "确认"
+- **Agent produced:** Added an English Q6 answer, ranked bar chart, and table of each campus area’s annual tax total, sale-price total, eligible sales count, and tax burden.
+- **Checked or changed:** Recomputed the totals from CSV rows with prices from $10,000 to $5,000,000, annual tax above $0, and annual tax below 10% of sale price. Illinois Urbana-Champaign has the highest burden (1.9%); Purdue has the lowest (0.6%). The 11 campus areas include 34,683 eligible sales. Ran `git diff --check`; browser preview was unavailable, so the change was not visually checked. Kept work on `part2-q1`, away from `main`.
