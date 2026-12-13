@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A data-led report on college-town home sales, comparing median prices, mean-to-median gaps, city rankings, and annual campus-area changes.">
-  <title>College-town home sales | Q1–Q8</title>
+  <meta name="description" content="A data-led report on college-town home sales, comparing median prices, city rankings, campus-area changes, days on market, and monthly sale counts.">
+  <title>College-town home sales | Q1–Q9</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -220,6 +220,29 @@
     .q8-axis .axis { grid-column: 2; }
     .q8-table td:nth-child(n+2), .q8-table th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
     .q8-state { padding: 18px 20px; border-radius: 8px; background: var(--paper); color: var(--muted); }
+    .q9-section { margin-top: 34px; }
+    .q9-control { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; margin: 20px 0 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+    .q9-control label { font-size: .84rem; font-weight: 700; }
+    .q9-control select { min-width: 180px; padding: 9px 30px 9px 11px; border: 1px solid #a9aaa3; border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; }
+    .q9-control select:hover { border-color: var(--ink); }
+    .q9-control select:focus-visible { outline: 3px solid #81b5d7; outline-offset: 2px; }
+    .q9-answer { margin: 0 0 24px; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+    .q9-answer p { margin: 0; }
+    .q9-answer p + p { margin-top: 8px; }
+    .q9-head, .q9-row { display: grid; grid-template-columns: minmax(100px, 140px) minmax(0, 1fr) minmax(45px, 60px); gap: 12px; align-items: center; }
+    .q9-head { margin-bottom: 10px; color: var(--muted); font-size: .74rem; font-weight: 700; }
+    .q9-head span:last-child, .q9-value { text-align: right; }
+    .q9-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .q9-row { font-size: .8rem; }
+    .q9-month { font-weight: 650; }
+    .q9-track { display: block; height: 18px; overflow: hidden; border-radius: 4px; background-color: var(--track); background-image: linear-gradient(to right, transparent calc(25% - 1px), var(--line) calc(25% - 1px), var(--line) 25%, transparent 25%, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) 50%, transparent 50%, transparent calc(75% - 1px), var(--line) calc(75% - 1px), var(--line) 75%, transparent 75%); }
+    .q9-bar { display: block; height: 100%; width: var(--bar-width); min-width: 2px; border-radius: inherit; background: var(--bar); }
+    .q9-row.is-peak .q9-bar { background: var(--accent); }
+    .q9-row.is-peak .q9-month, .q9-row.is-peak .q9-value { color: #a64320; font-weight: 800; }
+    .q9-track.no-sales .q9-bar { display: none; }
+    .q9-value { font-variant-numeric: tabular-nums; }
+    .q9-axis { margin-left: 152px; }
+    .q9-table td:last-child, .q9-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
     details { margin-top: 20px; border-top: 1px solid var(--line); }
     summary { width: fit-content; padding: 14px 0 2px; color: #285b86; cursor: pointer; font-size: .84rem; font-weight: 700; }
     summary:hover { color: #173c5a; }
@@ -312,6 +335,8 @@
       .q8-list { gap: 10px; }
       .q8-axis { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
       .q8-axis .axis { grid-column: 1; }
+      .q9-head, .q9-row { grid-template-columns: minmax(72px, 90px) minmax(0, 1fr) minmax(38px, 48px); gap: 8px; }
+      .q9-axis { margin-left: 98px; }
       th, td { padding: 9px 7px; }
     }
   </style>
@@ -325,7 +350,7 @@
 
     <div class="hero">
       <div>
-        <p class="eyebrow">The analysis · Questions 1 to 8 of 10</p>
+        <p class="eyebrow">The analysis · Questions 1 to 9 of 10</p>
         <h1>Where college-town home prices lead</h1>
         <p class="intro">Median sale prices offer a straightforward way to compare 18 communities around 11 university campuses.</p>
       </div>
@@ -593,9 +618,41 @@
       </div>
     </section>
 
+    <section class="q9-section" aria-labelledby="q9-title">
+      <div class="question-label"><span>Q9</span> Monthly sales</div>
+      <h2 id="q9-title">How many sales were recorded each month?</h2>
+      <p class="section-intro">Choose a city and year to count sales from January through December. This question uses every row with a sale_date, regardless of sale price.</p>
+      <div class="q9-control">
+        <label for="q9-city">City</label>
+        <select id="q9-city" aria-label="Choose a city"></select>
+        <label for="q9-year">Year</label>
+        <select id="q9-year" aria-label="Choose a year"></select>
+      </div>
+      <div id="q9-loading" class="loading" role="status">Loading sale data…</div>
+      <div id="q9-content" hidden>
+        <div class="q9-answer">
+          <p class="answer-label">Answer</p>
+          <p id="q9-answer"></p>
+          <p id="q9-explanation"></p>
+        </div>
+        <h3 class="chart-title">Sales by month</h3>
+        <p class="chart-subtitle" id="q9-chart-subtitle"></p>
+        <div id="q9-chart" aria-label="Horizontal bar chart of monthly sale counts from January through December"></div>
+        <details>
+          <summary>View the monthly counts as a table</summary>
+          <div class="table-wrap">
+            <table class="q9-table">
+              <thead><tr><th scope="col">Month</th><th scope="col">Sales</th></tr></thead>
+              <tbody id="q9-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <footer>
       <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Q5 and Q8 use contract_date minus list_date and rows with both dates. Q6 sums tax and sale price for rows with tax above $0 and below 10% of sale price, then divides the totals. Q7 uses the exact selected beds value. Q8 includes the selected price endpoints. Rows are not deduplicated by address.</p>
+      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Q4 groups by university and sale_date year. Q5 and Q8 use contract_date minus list_date and rows with both dates. Q6 sums tax and sale price for rows with tax above $0 and below 10% of sale price, then divides the totals. Q7 uses the exact selected beds value. Q8 includes the selected price endpoints. Q9 groups every row with a sale_date by city, year, and month. Rows are not deduplicated by address.</p>
     </footer>
   </main>
 
@@ -1241,6 +1298,82 @@
       content.hidden = false;
     }
 
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    function renderQ9Chart(cityName, year, counts) {
+      const chart = document.createElement("div");
+      const heading = document.createElement("div");
+      heading.className = "q9-head";
+      addText(heading, "span", "", "Month");
+      addText(heading, "span", "", "Sales");
+      addText(heading, "span", "", "Count");
+      chart.append(heading);
+
+      const list = document.createElement("ol");
+      list.className = "q9-list";
+      list.setAttribute("aria-label", `Monthly sale counts for ${cityName} in ${year}, January through December`);
+      const peak = Math.max(...counts);
+      const maxAxis = Math.max(4, Math.ceil(peak / 4) * 4);
+      counts.forEach((count, index) => {
+        const isPeak = count > 0 && count === peak;
+        const row = document.createElement("li");
+        row.className = `q9-row${isPeak ? " is-peak" : ""}`;
+        row.setAttribute("aria-label", `${monthNames[index]} ${year}: ${count.toLocaleString("en-US")} sales in ${cityName}.`);
+        addText(row, "span", "q9-month", monthNames[index].slice(0, 3));
+        const track = document.createElement("span");
+        track.className = `q9-track${count ? "" : " no-sales"}`;
+        track.setAttribute("role", "img");
+        track.setAttribute("aria-label", `${count.toLocaleString("en-US")} sales`);
+        track.title = `${monthNames[index]} ${year} · ${count.toLocaleString("en-US")} sales`;
+        const bar = document.createElement("span");
+        bar.className = "q9-bar";
+        if (count) bar.style.setProperty("--bar-width", `${count / maxAxis * 100}%`);
+        bar.setAttribute("aria-hidden", "true");
+        track.append(bar);
+        row.append(track);
+        addText(row, "span", "q9-value", count.toLocaleString("en-US"));
+        list.append(row);
+      });
+      chart.append(list);
+      const axisWrap = document.createElement("div");
+      axisWrap.className = "q9-axis";
+      const axis = document.createElement("div");
+      axis.className = "axis";
+      for (let tick = 0; tick <= 4; tick++) addText(axis, "span", "", Math.round(maxAxis * tick / 4).toLocaleString("en-US"));
+      axisWrap.append(axis);
+      chart.append(axisWrap);
+      document.getElementById("q9-chart").replaceChildren(chart);
+    }
+
+    function renderQ9Table(counts) {
+      const body = document.getElementById("q9-table");
+      const peak = Math.max(...counts);
+      counts.forEach((count, index) => {
+        const row = document.createElement("tr");
+        if (count > 0 && count === peak) row.className = "winner-row";
+        [monthNames[index], count.toLocaleString("en-US")].forEach(value => addText(row, "td", "", value));
+        body.append(row);
+      });
+    }
+
+    function updateQ9(citySelect, yearSelect, monthlySales) {
+      const cityName = citySelect.value;
+      const year = yearSelect.value;
+      if (!cityName || !year) return;
+      const counts = monthlySales.get(`${cityName}\u0000${year}`) || Array(12).fill(0);
+      const total = counts.reduce((sum, count) => sum + count, 0);
+      const peak = Math.max(...counts);
+      const peakMonths = counts.map((count, index) => count === peak && peak > 0 ? monthNames[index] : null).filter(Boolean);
+      document.getElementById("q9-answer").textContent = peak > 0
+        ? `In ${cityName} in ${year}, ${peakMonths.join(" and ")} had the most sales, with ${peak.toLocaleString("en-US")} each.`
+        : `No sales were recorded for ${cityName} in ${year}.`;
+      document.getElementById("q9-explanation").textContent = `The 12 monthly counts sum to ${total.toLocaleString("en-US")} sales. All rows with a valid sale_date are counted; no price rule is applied.`;
+      document.getElementById("q9-chart-subtitle").textContent = `${cityName} · ${year} · January through December`;
+      renderQ9Chart(cityName, year, counts);
+      renderQ9Table(counts);
+      document.getElementById("q9-content").hidden = false;
+    }
+
     fetch("data/college_town_home_sales.csv")
       .then(response => { if (!response.ok) throw new Error("Sale data could not be loaded."); return response.text(); })
       .then(csv => {
@@ -1425,6 +1558,52 @@
         q8Max.addEventListener("change", () => updateQ8(q8Min, q8Max, cities, daysByCity));
         updateQ8(q8Min, q8Max, cities, daysByCity);
         document.getElementById("q8-loading").hidden = true;
+
+        const monthlySales = new Map();
+        const q9Cities = new Map();
+        const q9Years = new Set();
+        for (const sale of parseCSV(csv)) {
+          const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(sale.sale_date);
+          if (!match) continue;
+          const year = match[1];
+          const month = Number(match[2]);
+          const dateValue = new Date(`${sale.sale_date}T00:00:00Z`);
+          if (month < 1 || month > 12 || !Number.isFinite(dateValue.getTime()) || dateValue.toISOString().slice(0, 10) !== sale.sale_date) continue;
+          const cityName = `${sale.city}, ${sale.state}`;
+          const cityKey = `${cityName}\u0000${year}`;
+          q9Cities.set(cityName, { city: sale.city, state: sale.state });
+          q9Years.add(year);
+          if (!monthlySales.has(cityKey)) monthlySales.set(cityKey, Array(12).fill(0));
+          monthlySales.get(cityKey)[month - 1]++;
+        }
+        const q9CitySelect = document.getElementById("q9-city");
+        [...q9Cities.keys()].sort((a, b) => a.localeCompare(b)).forEach(cityName => {
+          const option = document.createElement("option");
+          option.value = cityName;
+          option.textContent = cityName;
+          q9CitySelect.append(option);
+        });
+        const q9YearSelect = document.getElementById("q9-year");
+        const availableYears = [...q9Years].sort((a, b) => Number(a) - Number(b));
+        availableYears.forEach(year => {
+          const option = document.createElement("option");
+          option.value = year;
+          option.textContent = year;
+          q9YearSelect.append(option);
+        });
+        if (q9Cities.has("Gainesville, FL")) q9CitySelect.value = "Gainesville, FL";
+        if (q9Years.has("2025")) q9YearSelect.value = "2025";
+        else if (availableYears.length) q9YearSelect.value = availableYears[availableYears.length - 1];
+        q9CitySelect.addEventListener("change", () => updateQ9(q9CitySelect, q9YearSelect, monthlySales));
+        q9YearSelect.addEventListener("change", () => updateQ9(q9CitySelect, q9YearSelect, monthlySales));
+        if (q9Cities.size && q9Years.size) {
+          updateQ9(q9CitySelect, q9YearSelect, monthlySales);
+          document.getElementById("q9-loading").hidden = true;
+        } else {
+          const q9Loading = document.getElementById("q9-loading");
+          q9Loading.className = "error";
+          q9Loading.textContent = "No sales with a valid sale date were found.";
+        }
       })
       .catch(() => {
         const state = document.getElementById("loading-state");
@@ -1451,6 +1630,9 @@
         const q8State = document.getElementById("q8-loading");
         q8State.className = "error";
         q8State.textContent = "Sale data could not be loaded.";
+        const q9State = document.getElementById("q9-loading");
+        q9State.className = "error";
+        q9State.textContent = "Sale data could not be loaded.";
       });
   </script>
 </body>

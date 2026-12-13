@@ -59,3 +59,9 @@ Copy this outline for each entry:
 - **Asked:** "确认"
 - **Agent produced:** Added an English Q8 section with editable minimum and maximum price inputs defaulting to $200,000 and $600,000. The city-level answer, chart, and table recalculate when either amount changes; all cities are included, with no-sales cities labeled.
 - **Checked or changed:** Recomputed the default range using inclusive endpoints, the $10,000–$5,000,000 project scope, and rows with both listing and contract dates. The range has 18,816 qualifying sales across 18 cities; Champaign, IL has the shortest median at 6.0 days across 1,119 sales. Ran `git diff --check`; browser preview was unavailable, so the section was not visually checked. Kept work on `part2-q1`, away from `main`.
+
+## 2026-12-13: Build Q9 monthly sale counts
+
+- **Asked:** "确认"
+- **Agent produced:** Added an English Q9 section with city and year selectors, a January–December bar chart, an answer identifying the month or months with the most sales, and a monthly count table.
+- **Checked or changed:** Recomputed the default Gainesville, FL, 2025 counts from every row with a valid sale_date, with no price filter. There are 1,918 sales; June is highest at 223. Ran `git diff --check`; browser preview was unavailable, so the section was not visually checked. Kept work on `part2-q1`, away from `main`.
