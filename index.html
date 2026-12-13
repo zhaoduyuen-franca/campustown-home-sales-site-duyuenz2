@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A data-led report on home sales in college towns, comparing median prices and mean-to-median gaps.">
-  <title>College-town home sales | Q1–Q2</title>
+  <title>College-town home sales | Q1–Q3</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -89,6 +89,26 @@
     .q2-answer { display: grid; gap: 12px; margin-bottom: 28px; }
     .q2-answer p { margin: 0; }
     .mean-median-table td:nth-last-child(-n+3), .mean-median-table th:nth-last-child(-n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+    .q3-section { margin-top: 34px; }
+    .q3-answer { margin: 0 0 24px; padding: 18px 20px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+    .q3-answer p { margin: 0; }
+    .q3-answer p + p { margin-top: 8px; }
+    .q3-answer strong { color: #a64320; }
+    .q3-chart-svg { display: block; width: 100%; height: auto; }
+    .q3-chart-svg text { fill: var(--ink); font-family: inherit; }
+    .q3-chart-svg .axis-heading { fill: var(--muted); font-size: 13px; font-weight: 700; }
+    .q3-chart-svg .gridline { stroke: #e5e4df; stroke-width: 1; }
+    .q3-chart-svg .city-label { font-size: 12px; }
+    .q3-chart-svg .rank-label, .q3-chart-svg .movement-label { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .q3-chart-svg .rank-line { stroke: #b9b9af; stroke-width: 2; }
+    .q3-chart-svg .rank-dot { fill: var(--panel); stroke: #9c9d95; stroke-width: 2; }
+    .q3-chart-svg .moved .rank-line, .q3-chart-svg .moved .rank-dot { stroke: var(--accent); }
+    .q3-chart-svg .moved .rank-dot { fill: var(--accent); }
+    .q3-chart-svg .moved .city-label, .q3-chart-svg .moved .movement-label { fill: #a64320; font-weight: 800; }
+    .q3-mobile-list { display: none; }
+    .q3-table th, .q3-table td { text-align: left; }
+    .q3-table th:not(:first-child), .q3-table td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .q3-table .moved-row td { color: #a64320; font-weight: 750; }
     details { margin-top: 20px; border-top: 1px solid var(--line); }
     summary { width: fit-content; padding: 14px 0 2px; color: #285b86; cursor: pointer; font-size: .84rem; font-weight: 700; }
     summary:hover { color: #173c5a; }
@@ -123,6 +143,15 @@
       .pair-axis span:nth-child(2), .pair-axis span:nth-child(4) { display: none; }
       .gap-value { font-size: .68rem; }
       .pair-list { gap: 11px; }
+      .q3-chart-svg { display: none; }
+      .q3-mobile-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .q3-mobile-list li { display: grid; grid-template-columns: minmax(100px, 1fr) auto auto auto; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: .72rem; }
+      .q3-mobile-list li.moved { color: #a64320; font-weight: 750; }
+      .q3-mobile-list .rank-pair, .q3-mobile-list .move-label { white-space: nowrap; }
+      .q3-mobile-list .move-label { text-align: right; }
+      .q3-table th, .q3-table td { padding: 7px 4px; font-size: .72rem; }
+      .q3-table th:first-child, .q3-table td:first-child { width: 40%; white-space: normal; }
+      .q3-table th:not(:first-child), .q3-table td:not(:first-child) { width: 20%; }
       th, td { padding: 9px 7px; }
     }
   </style>
@@ -136,11 +165,11 @@
 
     <div class="hero">
       <div>
-        <p class="eyebrow">The analysis · Questions 1 and 2 of 10</p>
+        <p class="eyebrow">The analysis · Questions 1 to 3 of 10</p>
         <h1>Where college-town home prices lead</h1>
         <p class="intro">Median sale prices offer a straightforward way to compare 18 communities around 11 university campuses.</p>
       </div>
-      <aside class="hero-note"><strong>How to read this report</strong>Each question has a written answer and a chart. Q1 and Q3–Q8 use the $10,000–$5,000,000 price scope. Q2 and Q9 use all rows.</aside>
+      <aside class="hero-note"><strong>How to read this report</strong>Each question has a written answer and a chart. Q1 and Q3–Q8 apply the $10,000–$5,000,000 price scope where specified. Q2 and Q9 use all rows.</aside>
     </div>
 
     <div class="metrics" aria-label="Dataset summary">
@@ -216,9 +245,42 @@
       </div>
     </section>
 
+    <section class="q3-section" aria-labelledby="q3-title">
+      <div class="question-label"><span>Q3</span> City mean-price rankings</div>
+      <h2 id="q3-title">Which cities change rank when the price rule is applied?</h2>
+      <p class="section-intro">Rank cities by mean sale price twice: once using every sale, and once using sales from $10,000 to $5,000,000, inclusive. Rank 1 is the highest mean.</p>
+
+      <div id="q3-loading" class="loading" role="status">Loading sale data…</div>
+      <div id="q3-content" hidden>
+        <div class="q3-answer">
+          <p class="answer-label">Answer</p>
+          <p id="q3-answer"></p>
+          <p id="q3-explanation"></p>
+        </div>
+        <h3 class="chart-title">City rank by mean sale price, before and after the price rule</h3>
+        <p class="chart-subtitle">A slope chart connects each city’s rank across the two calculations. Rank 1 is highest.</p>
+        <div class="q2-legend" aria-label="Chart legend">
+          <span class="legend-item"><span class="legend-dot" aria-hidden="true"></span>Same rank</span>
+          <span class="legend-item"><span class="legend-dot winner" aria-hidden="true"></span>Rank changed</span>
+        </div>
+        <div id="q3-chart" aria-label="Slope chart comparing city mean sale price ranks using all rows and the price rule"></div>
+        <p class="axis-title">Mean sale price rank (1 = highest)</p>
+
+        <details>
+          <summary>View every city’s ranks as a table</summary>
+          <div class="table-wrap">
+            <table class="q3-table">
+              <thead><tr><th scope="col">City</th><th scope="col">All rank</th><th scope="col">Rule rank</th><th scope="col">Move</th></tr></thead>
+              <tbody id="q3-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <footer>
       <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
-      <p>Methods: City means city and state together. Q1 and Q3–Q8 use sale_price values from $10,000 to $5,000,000, inclusive; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Rows are not deduplicated by address.</p>
+      <p>Methods: City means city and state together. Q1 and Q3–Q8 apply the $10,000–$5,000,000 sale_price scope where specified; Q2 and Q9 use all rows. Q2’s gap (%) is ((mean minus median) divided by the median) × 100. Rows are not deduplicated by address.</p>
     </footer>
   </main>
 
@@ -374,6 +436,108 @@
       });
     }
 
+    function signedMove(value) {
+      return value === 0 ? "0" : `${value > 0 ? "+" : "−"}${Math.abs(value)}`;
+    }
+
+    function renderQ3Chart(cities) {
+      const NS = "http://www.w3.org/2000/svg";
+      const width = 720, top = 55, step = 30, bottom = 34;
+      const xAll = 200, xRule = 490, yBottom = top + (cities.length - 1) * step;
+      const height = yBottom + bottom;
+      const svg = document.createElementNS(NS, "svg");
+      svg.classList.add("q3-chart-svg");
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "Slope chart of city mean sale price ranks. It compares all recorded sales with sales from $10,000 to $5,000,000, where rank 1 is highest.");
+      const title = document.createElementNS(NS, "title");
+      title.textContent = "City rank by mean sale price, before and after the price rule";
+      svg.append(title);
+      const addSvgText = (parent, className, x, y, value, anchor = "start") => {
+        const text = document.createElementNS(NS, "text");
+        text.setAttribute("class", className);
+        text.setAttribute("x", x);
+        text.setAttribute("y", y);
+        text.setAttribute("text-anchor", anchor);
+        text.textContent = value;
+        parent.append(text);
+        return text;
+      };
+      addSvgText(svg, "axis-heading", xAll, 25, "All rows", "middle");
+      addSvgText(svg, "axis-heading", xRule, 25, "Price rule", "middle");
+      addSvgText(svg, "axis-heading", 582, 25, "Move", "middle");
+
+      for (let rank = 1; rank <= cities.length; rank++) {
+        const y = top + (rank - 1) * step;
+        const grid = document.createElementNS(NS, "line");
+        grid.setAttribute("class", "gridline");
+        grid.setAttribute("x1", xAll);
+        grid.setAttribute("x2", xRule);
+        grid.setAttribute("y1", y);
+        grid.setAttribute("y2", y);
+        svg.append(grid);
+      }
+
+      cities.forEach(town => {
+        const yAll = top + (town.allRank - 1) * step;
+        const yRule = top + (town.ruleRank - 1) * step;
+        const group = document.createElementNS(NS, "g");
+        const moved = town.move !== 0;
+        group.setAttribute("class", moved ? "moved" : "steady");
+        const line = document.createElementNS(NS, "line");
+        line.setAttribute("class", "rank-line");
+        line.setAttribute("x1", xAll);
+        line.setAttribute("x2", xRule);
+        line.setAttribute("y1", yAll);
+        line.setAttribute("y2", yRule);
+        group.append(line);
+        addSvgText(group, "city-label", 151, yAll + 4, `${town.city}, ${town.state}`, "end");
+        addSvgText(group, "rank-label", xAll - 10, yAll + 4, String(town.allRank), "end");
+        const firstDot = document.createElementNS(NS, "circle");
+        firstDot.setAttribute("class", "rank-dot");
+        firstDot.setAttribute("cx", xAll);
+        firstDot.setAttribute("cy", yAll);
+        firstDot.setAttribute("r", 4.5);
+        group.append(firstDot);
+        const secondDot = document.createElementNS(NS, "circle");
+        secondDot.setAttribute("class", "rank-dot");
+        secondDot.setAttribute("cx", xRule);
+        secondDot.setAttribute("cy", yRule);
+        secondDot.setAttribute("r", 4.5);
+        group.append(secondDot);
+        addSvgText(group, "rank-label", xRule + 12, yRule + 4, String(town.ruleRank));
+        if (moved) addSvgText(group, "movement-label", 582, (yAll + yRule) / 2 + 4, signedMove(town.move), "middle");
+        svg.append(group);
+      });
+      document.getElementById("q3-chart").replaceChildren(svg);
+
+      const mobile = document.createElement("ol");
+      mobile.className = "q3-mobile-list";
+      mobile.setAttribute("aria-label", "City rank movement from all rows to the price rule");
+      cities.forEach(town => {
+        const row = document.createElement("li");
+        if (town.move !== 0) row.className = "moved";
+        row.setAttribute("aria-label", `${town.city}, ${town.state}: rank ${town.allRank} in all rows, rank ${town.ruleRank} under the price rule, move ${signedMove(town.move)}.`);
+        addText(row, "span", "", `${town.city}, ${town.state}`);
+        addText(row, "span", "rank-pair", `All ${town.allRank}`);
+        addText(row, "span", "rank-pair", `Rule ${town.ruleRank}`);
+        addText(row, "span", "move-label", signedMove(town.move));
+        mobile.append(row);
+      });
+      document.getElementById("q3-chart").append(mobile);
+    }
+
+    function renderQ3Table(cities) {
+      const body = document.getElementById("q3-table");
+      cities.forEach(town => {
+        const row = document.createElement("tr");
+        if (town.move !== 0) row.className = "moved-row";
+        [`${town.city}, ${town.state}`, String(town.allRank), String(town.ruleRank), signedMove(town.move)]
+          .forEach(value => addText(row, "td", "", value));
+        body.append(row);
+      });
+    }
+
     fetch("data/college_town_home_sales.csv")
       .then(response => { if (!response.ok) throw new Error("Sale data could not be loaded."); return response.text(); })
       .then(csv => {
@@ -430,6 +594,35 @@
         renderQ2Table(q2Cities);
         document.getElementById("q2-loading").hidden = true;
         document.getElementById("q2-content").hidden = false;
+
+        const q3Base = [...allGrouped.entries()].map(([key, town]) => {
+          const scoped = validGrouped.get(key);
+          const allMean = town.prices.reduce((sum, price) => sum + price, 0) / town.prices.length;
+          const ruleMean = scoped.prices.reduce((sum, price) => sum + price, 0) / scoped.prices.length;
+          return { key, city: town.city, state: town.state, allMean, ruleMean };
+        });
+        const byAllMean = [...q3Base].sort((a, b) => b.allMean - a.allMean || a.city.localeCompare(b.city) || a.state.localeCompare(b.state));
+        const byRuleMean = [...q3Base].sort((a, b) => b.ruleMean - a.ruleMean || a.city.localeCompare(b.city) || a.state.localeCompare(b.state));
+        const allRanks = new Map(byAllMean.map((town, index) => [town.key, index + 1]));
+        const ruleRanks = new Map(byRuleMean.map((town, index) => [town.key, index + 1]));
+        const q3Cities = q3Base.map(town => {
+          const allRank = allRanks.get(town.key);
+          const ruleRank = ruleRanks.get(town.key);
+          return { ...town, allRank, ruleRank, move: allRank - ruleRank };
+        }).sort((a, b) => a.allRank - b.allRank);
+        const movers = q3Cities.filter(town => town.move !== 0);
+        const allSalesCount = q3Cities.reduce((sum, town) => sum + allGrouped.get(town.key).prices.length, 0);
+        const salesRemoved = allSalesCount - qualifyingSales;
+        const movePhrases = movers.map(town => `${town.city}, ${town.state} moves from rank ${town.allRank} to rank ${town.ruleRank} (${signedMove(town.move)})`);
+        const moveSentence = movePhrases.length > 1
+          ? `${movePhrases.slice(0, -1).join("; ")}; and ${movePhrases[movePhrases.length - 1]}`
+          : movePhrases[0];
+        document.getElementById("q3-answer").textContent = `${movers.length} of ${q3Cities.length} cities change rank when the rule removes ${salesRemoved.toLocaleString("en-US")} out-of-scope sales (${allSalesCount.toLocaleString("en-US")} to ${qualifyingSales.toLocaleString("en-US")}): ${moveSentence}.`;
+        document.getElementById("q3-explanation").textContent = `${q3Cities.length - movers.length} other cities keep the same rank. A positive move means the city rose toward rank 1, the highest mean.`;
+        renderQ3Chart(q3Cities);
+        renderQ3Table(q3Cities);
+        document.getElementById("q3-loading").hidden = true;
+        document.getElementById("q3-content").hidden = false;
       })
       .catch(() => {
         const state = document.getElementById("loading-state");
@@ -438,6 +631,9 @@
         const q2State = document.getElementById("q2-loading");
         q2State.className = "error";
         q2State.textContent = "Sale data could not be loaded.";
+        const q3State = document.getElementById("q3-loading");
+        q3State.className = "error";
+        q3State.textContent = "Sale data could not be loaded.";
       });
   </script>
 </body>

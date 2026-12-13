@@ -23,3 +23,9 @@ Copy this outline for each entry:
 - **Asked:** "确认，同时注意Q2需要（Show the mean and median of every city, and explain in one or two sentences what causes the largest gap. Compute the gap as (mean minus median) divided by the median.）"
 - **Agent produced:** Added an English Q2 answer, a connected-dot comparison chart, and a table with the mean, median, sale count, and gap for each city. Q2 uses all recorded sale prices, with no price rule, and calculates the gap as (mean minus median) divided by the median.
 - **Checked or changed:** Recomputed the statistics from the CSV and confirmed Athens, GA has the largest gap: $491,377 mean, $370,000 median, and 32.8%. The explanation attributes the gap to four Athens sales above $5,000,000, including one at $81,510,000; it also states the mean and gap after removing that largest sale. Kept the work on the existing feature branch, away from `main`.
+
+## 2026-12-12: Build Q3 city ranking comparison
+
+- **Asked:** "确认"
+- **Agent produced:** Added an English Q3 answer, a slope chart comparing city mean-price ranks from all rows and from the inclusive $10,000–$5,000,000 price scope, a mobile rank list, and a table of every city’s ranks.
+- **Checked or changed:** Recomputed both sets of mean-price ranks from the CSV. The full dataset has 35,442 sales and the price rule retains 35,371. Madison rises from rank 10 to 9, State College from 11 to 10, and Athens falls from 9 to 11; 15 cities keep their ranks. A browser preview was not available in this turn, so this change was not visually checked there. The work remains off `main`.
